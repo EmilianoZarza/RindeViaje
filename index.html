@@ -91,7 +91,48 @@
         .safe-top { padding-top: env(safe-area-inset-top, 0); }
         * { -webkit-tap-highlight-color: transparent; }
         select.input-field { background-image: none; padding-right: 3rem; }
+        div.relative > svg.lucide { pointer-events: none; }
         .spinner { width: 16px; height: 16px; border: 2px solid #E8F1FA; border-top-color: #0057A3; border-radius: 50%; animation: spin 0.8s linear infinite; }
+        
+        /* Logo responsive */
+        .logo-img { height: 36px; width: auto; max-width: 120px; object-fit: contain; flex-shrink: 0; }
+        @media (min-width: 640px) { .logo-img { height: 40px; } }
+        
+        /* Fix header responsive */
+        .header-container { max-width: 100%; }
+        @media (min-width: 1024px) { .header-container { max-width: 80rem; } }
+        
+        /* Fix main container */
+        .main-container { max-width: 100%; padding-left: 1rem; padding-right: 1rem; }
+        @media (min-width: 640px) { .main-container { padding-left: 1.5rem; padding-right: 1.5rem; } }
+        @media (min-width: 1024px) { .main-container { max-width: 80rem; } }
+        
+        /* Card responsive padding */
+        .card-responsive { padding: 1.25rem; }
+        @media (min-width: 640px) { .card-responsive { padding: 1.5rem; } }
+        
+        /* Grid responsive gap */
+        .grid-responsive { gap: 1.25rem; }
+        @media (min-width: 1024px) { .grid-responsive { gap: 1.5rem; } }
+        
+        /* Input responsive */
+        .input-responsive { padding: 0.875rem 1rem; font-size: 1rem; }
+        @media (min-width: 640px) { .input-responsive { padding: 0.875rem 1rem; } }
+        
+        /* Hero card responsive */
+        .hero-mobile { padding: 1.25rem; }
+        @media (min-width: 640px) { .hero-mobile { padding: 1.5rem; } }
+        .hero-desktop { padding: 1.5rem; }
+        @media (min-width: 1024px) { .hero-desktop { padding: 1.5rem; } }
+        
+        /* Button responsive */
+        .btn-responsive { padding: 0.875rem 1rem; font-size: 0.875rem; }
+        @media (min-width: 640px) { .btn-responsive { padding: 0.875rem 1rem; } }
+        
+        /* Modal responsive */
+        .modal-content { max-height: 90vh; }
+        @media (min-width: 640px) { .modal-content { padding: 1.5rem; } }
+        
         @media print { .no-print { display: none !important; } main { padding-bottom: 0 !important; } }
     </style>
 </head>
@@ -100,19 +141,12 @@
         
         <!-- HEADER -->
         <header class="bg-white border-b border-slate-200/70 sticky top-0 z-40 safe-top no-print">
-            <div class="max-w-md mx-auto lg:max-w-5xl lg:mx-auto px-4 sm:px-6">
-                <div class="flex items-center justify-between h-14 sm:h-12 gap-4">
+            <div class="header-container mx-auto px-4 sm:px-6">
+                <div class="flex items-center justify-between h-16 gap-4">
                     <!-- Logo + Name -->
-                    <div class="flex items-center gap-3">
-                        <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img">
-                            <!-- Gota principal azul -->
-                            <path d="M16 2C8.268 2 2 8.268 2 16c0 6.075 4.066 11.216 9.5 13.75C13.6 29.2 16 30 16 30s2.4-.8 4.5-2.25C25.934 27.216 30 22.075 30 16 30 8.268 23.732 2 16 2z" fill="#003B71"/>
-                            <!-- Curva celeste -->
-                            <path d="M16 6c-3.86 0-7 3.14-7 7 0 2.8 1.5 5.2 3.7 6.3.8.4 1.8.2 2.3-.5.5-.7.5-1.7 0-2.4C14.2 15.2 13 13.3 13 11c0-3.86 3.14-7 7-7z" fill="#00A8E8"/>
-                            <!-- Ruta curva blanca -->
-                            <path d="M16 22c3.5-1.5 6-4.5 6-8.5 0-3.86-3.14-7-7-7-2.2 0-4.2 1.1-5.3 2.8" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.9"/>
-                        </svg>
-                        <span class="font-extrabold text-[#003B71] text-xl">RindeViaje</span>
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img src="logo.png" alt="RindeViaje" class="logo-img">
+                        <span class="font-extrabold text-[#003B71] text-xl sm:text-2xl">RindeViaje</span>
                     </div>
                     <!-- Price date badge -->
                     <div id="headerDateBadge" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 text-slate-600 text-xs font-medium rounded-full">
@@ -123,37 +157,37 @@
         </header>
 
         <!-- MAIN CONTENT -->
-        <main class="flex-1 max-w-md mx-auto lg:max-w-5xl lg:mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-24 lg:pb-12">
-            <div class="lg:grid lg:grid-cols-12 lg:gap-6">
+        <main class="flex-1 main-container mx-auto py-6 sm:py-8 pb-40 lg:pb-12">
+            <div class="grid-responsive lg:grid lg:grid-cols-12 lg:gap-6">
                 
                 <!-- LEFT COLUMN (Mobile: full width, Desktop: 8/12) -->
                 <div class="lg:col-span-8 space-y-5">
                     
                     <!-- HERO CARD - MOBILE ONLY (Desktop version is in right column) -->
                     <div class="lg:hidden animate-slide-up animate-slide-up-delay-1">
-                        <section class="bg-gradient-to-br from-[#003B71] via-[#004E92] to-[#0057A3] text-white rounded-3xl p-5 sm:p-6 shadow-lg shadow-blue-900/15" aria-labelledby="heroTitleMobile">
-                            <header class="flex items-center justify-between mb-4">
+                        <section class="bg-gradient-to-br from-[#003B71] via-[#004E92] to-[#0057A3] text-white rounded-3xl hero-mobile shadow-lg shadow-blue-900/15" aria-labelledby="heroTitleMobile">
+                            <header class="flex items-start justify-between gap-2 mb-4">
                                 <h2 id="heroTitleMobile" class="text-sm text-sky-100 font-medium">Total estimado del viaje</h2>
-                                <span class="text-xs text-sky-200 font-mono tabular-nums" id="lastUpdatedMobile">Actualizado ahora</span>
+                                <span class="text-[11px] sm:text-xs text-sky-200 font-mono tabular-nums whitespace-nowrap" id="lastUpdatedMobile">Actualizado ahora</span>
                             </header>
                             <p id="grandTotalMobile" class="text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums">$0</p>
                             <p id="tripSubtextMobile" class="text-xs text-sky-200 mt-1">1 persona · 0 días</p>
                             
                             <div class="grid grid-cols-2 gap-3 mt-5">
-                                <div class="glass-module rounded-2xl p-3.5 text-center">
+                                <div class="glass-module rounded-2xl p-3 sm:p-4 text-center min-w-0">
                                     <p class="text-xs font-medium text-white/70 uppercase tracking-wider mb-1">Por persona</p>
-                                    <p id="perPersonCostMobile" class="text-lg font-extrabold font-mono tabular-nums">$0</p>
+                                    <p id="perPersonCostMobile" class="text-base sm:text-xl font-extrabold font-mono tabular-nums whitespace-nowrap">$0</p>
                                 </div>
-                                <div class="glass-module rounded-2xl p-3.5 text-center">
+                                <div class="glass-module rounded-2xl p-3 sm:p-4 text-center min-w-0">
                                     <p class="text-xs font-medium text-white/70 uppercase tracking-wider mb-1">Combustible</p>
-                                    <p id="summaryLitersMobile" class="text-lg font-extrabold font-mono tabular-nums text-accent-500">0 Litros</p>
+                                    <p id="summaryLitersMobile" class="text-base sm:text-xl font-extrabold font-mono tabular-nums text-accent-500 whitespace-nowrap">0 Litros</p>
                                 </div>
                             </div>
                         </section>
                     </div>
 
                     <!-- CARD 1: COMBUSTIBLE -->
-                    <section class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 animate-slide-up animate-slide-up-delay-2" aria-labelledby="fuelTitle">
+                    <section class="bg-white rounded-3xl card-responsive shadow-sm border border-slate-100 animate-slide-up animate-slide-up-delay-2" aria-labelledby="fuelTitle">
                         <header class="flex items-center gap-2 mb-5">
                             <span class="p-2 bg-brand-50 text-brand-800 rounded-xl"><i data-lucide="fuel" class="w-5 h-5" aria-hidden="true"></i></span>
                             <h2 id="fuelTitle" class="font-bold text-slate-900 text-lg">Combustible</h2>
@@ -163,15 +197,15 @@
                             <div>
                                 <label for="distance" class="block text-sm font-medium text-slate-600 mb-2">Distancia a recorrer (km)</label>
                                 <div class="flex flex-wrap gap-2">
-                                    <div class="relative flex-1 min-w-[120px]">
-                                        <input type="number" id="distance" min="0" step="1" placeholder="0" class="input-field w-full pl-4 pr-4 py-3.5 text-base text-right bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0057A3] font-mono tabular-nums" aria-describedby="distanceHelp">
+                                    <div class="relative w-full sm:flex-1 sm:min-w-[120px]">
+                                        <input type="number" id="distance" min="0" step="1" placeholder="0" class="input-field input-responsive w-full pl-4 pr-4 text-base text-right bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0057A3] font-mono tabular-nums" aria-describedby="distanceHelp">
                                     </div>
-                                    <button id="doubleDistanceBtn" type="button" class="flex items-center justify-center px-4 py-3.5 text-sm font-semibold rounded-xl transition-all focus-ring whitespace-nowrap bg-white text-[#003B71] border border-slate-300 hover:bg-slate-50" aria-label="Multiplicar distancia por 2 (ida y vuelta)">
-                                        <i data-lucide="repeat" class="w-4 h-4 mr-1" aria-hidden="true"></i>
+                                    <button id="doubleDistanceBtn" type="button" class="flex-1 sm:flex-none flex items-center justify-center px-4 py-3 text-sm font-semibold rounded-xl transition-all focus-ring whitespace-nowrap bg-white text-[#003B71] border border-slate-300 hover:bg-slate-50" aria-label="Multiplicar distancia por 2 (ida y vuelta)">
+                                        <i data-lucide="repeat" class="w-4 h-4 mr-1 flex-shrink-0" aria-hidden="true"></i>
                                         <span>Ida y vuelta x2</span>
                                     </button>
-                                    <button id="calcDistanceBtn" type="button" class="flex items-center justify-center px-4 py-3.5 text-sm font-semibold rounded-xl transition-all focus-ring whitespace-nowrap bg-[#003B71] text-white hover:bg-[#002855]" aria-label="Calcular distancia con mapa">
-                                        <i data-lucide="map-pin" class="w-4 h-4 mr-1" aria-hidden="true"></i>
+                                    <button id="calcDistanceBtn" type="button" class="flex-1 sm:flex-none flex items-center justify-center px-4 py-3 text-sm font-semibold rounded-xl transition-all focus-ring whitespace-nowrap bg-[#003B71] text-white hover:bg-[#002855]" aria-label="Calcular distancia con mapa">
+                                        <i data-lucide="map-pin" class="w-4 h-4 mr-1 flex-shrink-0" aria-hidden="true"></i>
                                         <span>Calcular ruta</span>
                                     </button>
                                 </div>
@@ -181,11 +215,11 @@
                             <!-- Consumo -->
                             <div>
                                 <label class="block text-sm font-medium text-slate-600 mb-2">Consumo estimado</label>
-                                <div class="flex items-center gap-3">
-                                    <div class="relative flex-1">
-                                        <input type="number" id="consumption" min="0.1" step="0.1" placeholder="12" class="input-field w-full pl-4 pr-4 py-3.5 text-base text-right bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0057A3] font-mono tabular-nums" aria-describedby="consumptionHelp">
+                                <div class="flex items-center gap-3 flex-wrap">
+                                    <div class="relative flex-1 min-w-[140px]">
+                                        <input type="number" id="consumption" min="0.1" step="0.1" placeholder="12" class="input-field input-responsive w-full pl-4 pr-4 text-base text-right bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0057A3] font-mono tabular-nums" aria-describedby="consumptionHelp">
                                     </div>
-                                    <div class="segmented-control inline-flex" role="radiogroup" aria-label="Unidad de consumo">
+                                    <div class="segmented-control inline-flex flex-shrink-0" role="radiogroup" aria-label="Unidad de consumo">
                                         <button type="button" id="unitKmL" role="radio" aria-checked="true" class="segmented-btn active px-4 py-2.5 font-medium" data-unit="kml">km/L</button>
                                         <button type="button" id="unitL100" role="radio" aria-checked="false" class="segmented-btn px-4 py-2.5 font-medium" data-unit="l100">L/100km</button>
                                     </div>
@@ -196,17 +230,17 @@
                             <!-- Tipo de combustible + Precio -->
                             <div>
                                 <label class="block text-sm font-medium text-slate-600 mb-2">Tipo de combustible</label>
-                                <div class="flex gap-2">
-                                    <div class="relative flex-1">
+                                <div class="flex gap-2 flex-wrap">
+                                    <div class="relative flex-1 min-w-[180px]">
                                         <i data-lucide="fuel" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" aria-hidden="true"></i>
-                                        <select id="fuelType" class="input-field w-full pl-10 pr-10 py-3.5 text-base bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0057A3] appearance-none" aria-describedby="fuelTypeHelp">
+                                        <select id="fuelType" class="input-field input-responsive w-full pl-10 pr-10 text-base bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0057A3] appearance-none" aria-describedby="fuelTypeHelp">
                                             <option value="">-- Seleccionar tipo --</option>
                                         </select>
                                         <i data-lucide="chevron-down" class="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 pointer-events-none" aria-hidden="true"></i>
                                     </div>
-                                    <div class="relative w-40 sm:w-48">
+                                    <div class="relative w-full sm:w-40 min-w-[100px]">
                                         <i data-lucide="dollar-sign" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" aria-hidden="true"></i>
-                                        <input type="number" id="fuelPrice" min="0" step="0.01" placeholder="0.00" class="input-field w-full pl-10 pr-4 py-3.5 text-base text-right bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0057A3] font-mono tabular-nums" aria-describedby="fuelPriceHelp">
+                                        <input type="number" id="fuelPrice" min="0" step="0.01" placeholder="0.00" class="input-field input-responsive w-full pl-10 pr-4 text-base text-right bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0057A3] font-mono tabular-nums" aria-describedby="fuelPriceHelp">
                                     </div>
                                 </div>
                                 <p id="fuelTypeHelp" class="mt-1.5 text-xs text-slate-500">Selecciona un tipo para autocompletar precio de referencia</p>
@@ -214,8 +248,8 @@
                             </div>
 
                             <!-- Resumen combustible -->
-                            <div class="bg-sky-50/70 rounded-xl px-4 py-2.5">
-                                <p class="text-sm font-bold text-[#003B71] flex items-center justify-between gap-2">
+                            <div class="bg-sky-50/70 rounded-xl px-4 py-3">
+                                <p class="text-sm font-bold text-[#003B71] flex items-center justify-between gap-2 flex-wrap">
                                     <span id="fuelLitersSummary" class="font-mono tabular-nums">0 Litros</span>
                                     <span id="fuelCostSummary" class="font-mono tabular-nums">$0</span>
                                 </p>
@@ -224,47 +258,47 @@
                     </section>
 
                     <!-- CARD 2: ALOJAMIENTO Y GASTOS -->
-                    <section class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 animate-slide-up animate-slide-up-delay-3" aria-labelledby="stayTitle">
+                    <section class="bg-white rounded-3xl card-responsive shadow-sm border border-slate-100 animate-slide-up animate-slide-up-delay-3" aria-labelledby="stayTitle">
                         <header class="flex items-center gap-2 mb-5">
                             <span class="p-2 bg-brand-50 text-brand-800 rounded-xl"><i data-lucide="bed-double" class="w-5 h-5" aria-hidden="true"></i></span>
                             <h2 id="stayTitle" class="font-bold text-slate-900 text-lg">Alojamiento y Gastos</h2>
                         </header>
                         <div class="space-y-4">
                             <!-- Grid de inputs -->
-                            <div class="grid grid-cols-2 gap-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
                                     <label for="travelers" class="block text-sm font-medium text-slate-600 mb-2">Viajeros</label>
-                                    <div class="relative"><i data-lucide="users" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" aria-hidden="true"></i><input type="number" id="travelers" min="1" max="20" value="1" class="input-field w-full pl-10 pr-4 py-3.5 text-base text-right bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0057A3] tabular-nums"></div>
+                                    <div class="relative"><i data-lucide="users" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" aria-hidden="true"></i><input type="number" id="travelers" min="1" max="20" value="1" class="input-field input-responsive w-full pl-10 pr-4 text-base text-right bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0057A3] tabular-nums"></div>
                                 </div>
                                 <div>
                                     <label for="days" class="block text-sm font-medium text-slate-600 mb-2">Días / Noches</label>
-                                    <div class="relative"><i data-lucide="calendar" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" aria-hidden="true"></i><input type="number" id="days" min="0" max="365" placeholder="0" class="input-field w-full pl-10 pr-4 py-3.5 text-base text-right bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0057A3] tabular-nums"></div>
+                                    <div class="relative"><i data-lucide="calendar" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" aria-hidden="true"></i><input type="number" id="days" min="0" max="365" placeholder="0" class="input-field input-responsive w-full pl-10 pr-4 text-base text-right bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0057A3] tabular-nums"></div>
                                 </div>
                             </div>
-                            <div class="grid grid-cols-2 gap-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
                                     <label for="stayCost" class="block text-sm font-medium text-slate-600 mb-2">Alojamiento (total $)</label>
-                                    <div class="relative"><i data-lucide="home" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" aria-hidden="true"></i><input type="number" id="stayCost" min="0" step="100" placeholder="0" class="input-field w-full pl-10 pr-4 py-3.5 text-base text-right bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0057A3] font-mono tabular-nums"></div>
+                                    <div class="relative"><i data-lucide="home" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" aria-hidden="true"></i><input type="number" id="stayCost" min="0" step="100" placeholder="0" class="input-field input-responsive w-full pl-10 pr-4 text-base text-right bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0057A3] font-mono tabular-nums"></div>
                                 </div>
                                 <div>
                                     <label for="rentalCost" class="block text-sm font-medium text-slate-600 mb-2">Alquiler vehículo (opcional $)</label>
-                                    <div class="relative"><i data-lucide="car" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" aria-hidden="true"></i><input type="number" id="rentalCost" min="0" step="100" placeholder="0" class="input-field w-full pl-10 pr-4 py-3.5 text-base text-right bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0057A3] font-mono tabular-nums"></div>
+                                    <div class="relative"><i data-lucide="car" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" aria-hidden="true"></i><input type="number" id="rentalCost" min="0" step="100" placeholder="0" class="input-field input-responsive w-full pl-10 pr-4 text-base text-right bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0057A3] font-mono tabular-nums"></div>
                                 </div>
                             </div>
-                            <div class="grid grid-cols-2 gap-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
                                     <label for="foodCost" class="block text-sm font-medium text-slate-600 mb-2">Comida y viáticos ($)</label>
-                                    <div class="relative"><i data-lucide="utensils" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" aria-hidden="true"></i><input type="number" id="foodCost" min="0" step="100" placeholder="0" class="input-field w-full pl-10 pr-4 py-3.5 text-base text-right bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0057A3] font-mono tabular-nums"></div>
+                                    <div class="relative"><i data-lucide="utensils" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" aria-hidden="true"></i><input type="number" id="foodCost" min="0" step="100" placeholder="0" class="input-field input-responsive w-full pl-10 pr-4 text-base text-right bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0057A3] font-mono tabular-nums"></div>
                                 </div>
                                 <div>
                                     <label for="tolls" class="block text-sm font-medium text-slate-600 mb-2">Peajes y extras ($)</label>
-                                    <div class="relative"><i data-lucide="credit-card" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" aria-hidden="true"></i><input type="number" id="tolls" min="0" step="100" placeholder="0" class="input-field w-full pl-10 pr-4 py-3.5 text-base text-right bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0057A3] font-mono tabular-nums"></div>
+                                    <div class="relative"><i data-lucide="credit-card" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" aria-hidden="true"></i><input type="number" id="tolls" min="0" step="100" placeholder="0" class="input-field input-responsive w-full pl-10 pr-4 text-base text-right bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0057A3] font-mono tabular-nums"></div>
                                 </div>
                             </div>
 
                             <!-- Gastos extra dinámicos -->
                             <div>
-                                <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
                                     <label class="text-sm font-medium text-slate-600">Gastos extra</label>
                                     <button id="addExtraBtn" type="button" class="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-[#003B71] hover:bg-brand-50 rounded-xl transition-all focus-ring" aria-label="Agregar gasto extra"><i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i> Agregar</button>
                                 </div>
@@ -279,7 +313,7 @@
                                     <div id="breakdownBarFood" class="bg-[#10B981] progress-fill h-full rounded-full" style="--progress-width: 0%; width: 0%"></div>
                                     <div id="breakdownBarOther" class="bg-[#6366F1] progress-fill h-full rounded-full" style="--progress-width: 0%; width: 0%"></div>
                                 </div>
-                                <div class="flex justify-between text-xs text-slate-500 mt-1.5">
+                                <div class="flex flex-wrap justify-between gap-2 text-xs text-slate-500 mt-1.5">
                                     <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#003B71]"></span> Combustible</span>
                                     <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#00A8E8]"></span> Alojamiento</span>
                                     <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#10B981]"></span> Comida</span>
@@ -295,22 +329,22 @@
                 <div class="hidden lg:block lg:col-span-4">
                     <aside class="sticky top-6" aria-labelledby="heroTitleDesktop">
                         <!-- HERO CARD DESKTOP -->
-                        <section class="bg-gradient-to-br from-[#003B71] via-[#004E92] to-[#0057A3] text-white rounded-3xl p-6 shadow-lg shadow-blue-900/15 animate-slide-up animate-slide-up-delay-1">
-                            <header class="flex items-center justify-between mb-4">
+                        <section class="bg-gradient-to-br from-[#003B71] via-[#004E92] to-[#0057A3] text-white rounded-3xl hero-desktop shadow-lg shadow-blue-900/15 animate-slide-up animate-slide-up-delay-1">
+                            <header class="flex items-start justify-between gap-2 mb-4">
                                 <h2 id="heroTitleDesktop" class="text-sm text-sky-100 font-medium">Total estimado del viaje</h2>
-                                <span class="text-xs text-sky-200 font-mono tabular-nums" id="lastUpdatedDesktop">Actualizado ahora</span>
+                                <span class="text-xs text-sky-200 font-mono tabular-nums whitespace-nowrap" id="lastUpdatedDesktop">Actualizado ahora</span>
                             </header>
                             <p id="grandTotalDesktop" class="text-4xl font-extrabold tracking-tight tabular-nums count-up">$0</p>
                             <p id="tripSubtextDesktop" class="text-xs text-sky-200 mt-1">1 persona · 0 días</p>
                             
                             <div class="grid grid-cols-2 gap-3 mt-5">
-                                <div class="glass-module rounded-2xl p-4 text-center">
+                                <div class="glass-module rounded-2xl p-3 xl:p-4 text-center min-w-0">
                                     <p class="text-xs font-semibold text-white/70 uppercase tracking-wider mb-1">Por persona</p>
-                                    <p id="perPersonCostDesktop" class="text-2xl font-extrabold font-mono tabular-nums count-up">$0</p>
+                                    <p id="perPersonCostDesktop" class="text-base xl:text-xl font-extrabold font-mono tabular-nums whitespace-nowrap count-up">$0</p>
                                 </div>
-                                <div class="glass-module rounded-2xl p-4 text-center">
+                                <div class="glass-module rounded-2xl p-3 xl:p-4 text-center min-w-0">
                                     <p class="text-xs font-semibold text-white/70 uppercase tracking-wider mb-1">Combustible</p>
-                                    <p id="summaryLitersDesktop" class="text-2xl font-extrabold font-mono tabular-nums count-up text-accent-500">0 Litros</p>
+                                    <p id="summaryLitersDesktop" class="text-base xl:text-xl font-extrabold font-mono tabular-nums whitespace-nowrap count-up text-accent-500">0 Litros</p>
                                 </div>
                             </div>
 
@@ -321,11 +355,11 @@
 
                             <!-- Action buttons desktop -->
                             <div class="mt-6 space-y-3 flex flex-col">
-                                <button id="copySummaryBtnDesktop" class="w-full btn-primary flex items-center justify-center gap-2 px-4 py-3.5 border-2 border-white bg-white hover:bg-[#003B71] hover:text-white hover:border-[#003B71] text-[#003B71] font-bold rounded-2xl transition-all focus-ring" aria-label="Copiar resumen para WhatsApp">
+                                <button id="copySummaryBtnDesktop" class="w-full btn-primary btn-responsive flex items-center justify-center gap-2 border-2 border-white bg-white hover:bg-[#003B71] hover:text-white hover:border-[#003B71] text-[#003B71] font-bold rounded-2xl transition-all focus-ring" aria-label="Copiar resumen para WhatsApp">
                                     <i data-lucide="message-circle" class="w-5 h-5" aria-hidden="true"></i>
                                     Copiar resumen para WhatsApp
                                 </button>
-                                <button id="resetBtnDesktop" class="w-full py-3 px-4 rounded-2xl text-slate-500 hover:bg-slate-100 font-semibold text-sm transition-all focus-ring" aria-label="Reiniciar cálculo">Reiniciar cálculo</button>
+                                <button id="resetBtnDesktop" class="w-full btn-responsive py-3 px-4 rounded-2xl text-sky-100 hover:bg-white/10 hover:text-white font-semibold text-sm transition-all focus-ring" aria-label="Reiniciar cálculo">Reiniciar cálculo</button>
                             </div>
                         </section>
                     </aside>
@@ -336,11 +370,11 @@
         <!-- MOBILE ACTION BUTTONS (fixed bottom) -->
         <div class="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-slate-200 p-4 safe-bottom pb-safe-bottom animate-slide-up animate-slide-up-delay-4">
             <div class="max-w-md mx-auto space-y-3">
-                <button id="copySummaryBtnMobile" class="w-full btn-primary flex items-center justify-center gap-2 px-4 py-3.5 border-2 border-[#003B71] bg-white hover:bg-[#003B71] hover:text-white text-[#003B71] font-bold rounded-2xl transition-all focus-ring" aria-label="Copiar resumen para WhatsApp">
+                <button id="copySummaryBtnMobile" class="w-full btn-primary btn-responsive flex items-center justify-center gap-2 border-2 border-[#003B71] bg-white hover:bg-[#003B71] hover:text-white text-[#003B71] font-bold rounded-2xl transition-all focus-ring" aria-label="Copiar resumen para WhatsApp">
                     <i data-lucide="message-circle" class="w-5 h-5" aria-hidden="true"></i>
                     Copiar resumen para WhatsApp
                 </button>
-                <button id="resetBtnMobile" class="w-full py-3 px-4 rounded-2xl text-slate-500 hover:bg-slate-100 font-semibold text-sm transition-all focus-ring" aria-label="Reiniciar cálculo">Reiniciar cálculo</button>
+                <button id="resetBtnMobile" class="w-full btn-responsive py-3 px-4 rounded-2xl text-slate-500 hover:bg-slate-100 font-semibold text-sm transition-all focus-ring" aria-label="Reiniciar cálculo">Reiniciar cálculo</button>
             </div>
         </div>
 
@@ -349,7 +383,7 @@
 
         <!-- DISTANCE CALCULATION MODAL -->
         <div id="distanceModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-sm p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-            <div class="bg-white rounded-3xl shadow-elevated w-full max-w-lg max-h-[90vh] overflow-y-auto animate-slide-up">
+            <div class="bg-white rounded-3xl shadow-elevated w-full max-w-lg max-h-[90vh] overflow-y-auto animate-slide-up modal-content">
                 <div class="p-5 sm:p-6 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10 rounded-t-3xl">
                     <h3 id="modalTitle" class="text-lg font-bold text-slate-900 flex items-center gap-2"><i data-lucide="map-pin" class="w-5 h-5 text-[#003B71]" aria-hidden="true"></i> Calcular distancia</h3>
                     <button id="closeModalBtn" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 transition-colors focus-ring" aria-label="Cerrar"><i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i></button>
@@ -358,15 +392,15 @@
                     <p class="text-sm text-slate-600">Ingresá origen y destino para calcular los kilómetros automáticamente (usa OpenStreetMap, gratis y sin API key).</p>
                     <div>
                         <label for="originInput" class="block text-sm font-medium text-slate-600 mb-2">Origen</label>
-                        <div class="relative"><i data-lucide="map-pin" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" aria-hidden="true"></i><input type="text" id="originInput" placeholder="Ej: CABA, Buenos Aires" class="input-field w-full pl-10 pr-4 py-3.5 text-base bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0057A3]" autocomplete="off"></div>
+                        <div class="relative"><i data-lucide="map-pin" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" aria-hidden="true"></i><input type="text" id="originInput" placeholder="Ej: CABA, Buenos Aires" class="input-field input-responsive w-full pl-10 pr-4 text-base bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0057A3]" autocomplete="off"></div>
                     </div>
                     <div class="flex items-center justify-center my-2"><button id="swapRouteBtn" type="button" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 transition-colors focus-ring" aria-label="Invertir origen y destino"><i data-lucide="arrow-up-down" class="w-5 h-5" aria-hidden="true"></i></button></div>
                     <div>
                         <label for="destinationInput" class="block text-sm font-medium text-slate-600 mb-2">Destino</label>
-                        <div class="relative"><i data-lucide="flag" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" aria-hidden="true"></i><input type="text" id="destinationInput" placeholder="Ej: Bariloche, Río Negro" class="input-field w-full pl-10 pr-4 py-3.5 text-base bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0057A3]" autocomplete="off"></div>
+                        <div class="relative"><i data-lucide="flag" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" aria-hidden="true"></i><input type="text" id="destinationInput" placeholder="Ej: Bariloche, Río Negro" class="input-field input-responsive w-full pl-10 pr-4 text-base bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0057A3]" autocomplete="off"></div>
                     </div>
                     <div class="flex gap-3 pt-2">
-                        <button id="calcRouteBtn" class="flex-1 btn-primary flex items-center justify-center gap-2 px-4 py-3 bg-[#003B71] text-white font-bold rounded-2xl transition-all hover:bg-[#002855] focus-ring disabled:opacity-50 disabled:cursor-not-allowed"><i data-lucide="navigation" class="w-5 h-5" aria-hidden="true"></i><span>Calcular ruta</span></button>
+                        <button id="calcRouteBtn" class="flex-1 btn-primary btn-responsive flex items-center justify-center gap-2 bg-[#003B71] text-white font-bold rounded-2xl transition-all hover:bg-[#002855] focus-ring disabled:opacity-50 disabled:cursor-not-allowed"><i data-lucide="navigation" class="w-5 h-5" aria-hidden="true"></i><span>Calcular ruta</span></button>
                         <button id="openMapsBtn" type="button" class="px-4 py-3 bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-2xl transition-colors focus-ring" aria-label="Abrir en Google Maps"><i data-lucide="external-link" class="w-5 h-5" aria-hidden="true"></i></button>
                     </div>
                     <p id="routeResult" class="text-sm text-slate-600 min-h-[20px]" aria-live="polite"></p>
@@ -422,12 +456,21 @@
         const defaultState = {
             version: STORAGE_VERSION,
             trip: { name: '', travelers: 1, days: 0, origin: '', destination: '' },
-            fuel: { distance: 0, unit: 'kml', consumption: 12, pricePerLiter: 0, vehicleId: '' },
+            fuel: { distance: 0, unit: 'kml', consumption: 12, pricePerLiter: 0, vehicleId: '', typeId: '' },
             stay: { rentalCost: 0, stayCost: 0, foodCost: 0, tolls: 0 },
             extras: []
         };
+        function createDefaultState() {
+            return {
+                version: STORAGE_VERSION,
+                trip: { ...defaultState.trip },
+                fuel: { ...defaultState.fuel },
+                stay: { ...defaultState.stay },
+                extras: []
+            };
+        }
 
-        let state = { ...defaultState };
+        let state = createDefaultState();
         let stateListeners = [];
 
         function subscribe(listener) { stateListeners.push(listener); return () => { stateListeners = stateListeners.filter(l => l !== listener); }; }
@@ -448,9 +491,9 @@
                 if (stored) {
                     const parsed = JSON.parse(stored);
                     if (parsed.version === STORAGE_VERSION) {
-                        state = deepMerge({ ...defaultState }, parsed);
+                        state = deepMerge(createDefaultState(), parsed);
                     } else {
-                        state = { ...defaultState, ...parsed };
+                        state = deepMerge(createDefaultState(), parsed);
                         state.version = STORAGE_VERSION;
                     }
                 }
@@ -608,7 +651,7 @@
             elements.tripSubtextDesktop.textContent = `${totals.travelers} persona${totals.travelers > 1 ? 's' : ''} · ${state.trip.days || 0} día${state.trip.days !== 1 ? 's' : ''}`;
 
             // Last updated
-            const nowStr = new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+            const nowStr = new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit', hour12: false });
             elements.lastUpdatedMobile.textContent = 'Actualizado ' + nowStr;
             elements.lastUpdatedDesktop.textContent = 'Actualizado ' + nowStr;
 
@@ -682,7 +725,6 @@
         function updateVehicleSelector() {
             const currentId = state.fuel.vehicleId;
             // Only update vehicle selector, don't touch fuelType
-            // Vehicle selector is now just for reference - user picks from dropdown in fuel section
         }
 
         function updateMapsButton() {
@@ -707,6 +749,7 @@
             elements.fuelType.addEventListener('change', e => {
                 const opt = e.target.options[e.target.selectedIndex];
                 const price = opt.dataset.price;
+                setState('fuel.typeId', e.target.value);
                 if (price) { setState('fuel.pricePerLiter', parseFloat(price)); showToast(`Precio cargado: ${opt.textContent.split(' - ')[0]}`, 'info'); }
             });
             elements.fuelPrice.addEventListener('input', e => setState('fuel.pricePerLiter', Math.max(0, parseFloat(e.target.value.replace(',', '.')) || 0)));
@@ -759,7 +802,13 @@
         function removeExtraExpense(id) { state.extras = state.extras.filter(x => x.id !== id); saveState(); notify(); showToast('Gasto eliminado', 'info'); }
 
         function confirmReset() { if (confirm('¿Estás seguro? Se perderán todos los datos ingresados.')) resetAll(); }
-        function resetAll() { localStorage.removeItem(STORAGE_KEY); state = { ...defaultState }; notify(); showToast('Cálculo reiniciado', 'success'); }
+        function resetAll() {
+            localStorage.removeItem(STORAGE_KEY);
+            state = createDefaultState();
+            if (elements.fuelType) elements.fuelType.value = '';
+            notify();
+            showToast('Cálculo reiniciado', 'success');
+        }
 
         // ===== COPY SUMMARY =====
         function copySummary() {
@@ -887,6 +936,7 @@
                     
                     // Restore selection if it existed
                     if (currentValue) elements.fuelType.value = currentValue;
+                    if (state.fuel.typeId) elements.fuelType.value = state.fuel.typeId;
 
                     if (elements.fuelPriceDate && data.ultima_actualizacion) {
                         elements.fuelPriceDate.textContent = `Precios de referencia: ${data.ultima_actualizacion} (${data.fuente || 'Fuente no especificada'})`;
