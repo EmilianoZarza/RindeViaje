@@ -20,10 +20,10 @@
                             200: '#A3C7EB',
                             300: '#75ABE1',
                             400: '#478FD7',
-                            500: '#1A73CD', // Azul medio
-                            600: '#0057A3', // Azul Macro/YPF
+                            500: '#1A73CD',
+                            600: '#0057A3',
                             700: '#004380',
-                            800: '#003B71', // Azul oscuro principal
+                            800: '#003B71',
                             900: '#002855',
                             950: '#001730',
                         },
@@ -33,15 +33,15 @@
                             200: '#A3E3F7',
                             300: '#75D5F3',
                             400: '#47C7EF',
-                            500: '#00A8E8', // Celeste vibrante
+                            500: '#00A8E8',
                             600: '#008BB8',
                             700: '#006E94',
                             800: '#005270',
                             900: '#00354C',
                         },
                         surface: {
-                            50: '#F4F7FB', // Fondo app
-                            100: '#FFFFFF', // Tarjetas
+                            50: '#F4F7FB',
+                            100: '#FFFFFF',
                             200: '#F1F5F9',
                             300: '#E2E8F0',
                             400: '#CBD5E1',
@@ -102,7 +102,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <style>
-        /* ===== CSS Custom Properties & Reset ===== */
         :root {
             --color-bg: #F4F7FB;
             --color-card: #FFFFFF;
@@ -119,23 +118,15 @@
             }
         }
 
-        /* Smooth number input styling */
-        input[type="number"] {
-            -moz-appearance: textfield;
-        }
+        input[type="number"] { -moz-appearance: textfield; }
         input[type="number"]::-webkit-outer-spin-button,
-        input[type="number"]::-webkit-inner-spin-button {
-            -webkit-appearance: none;
-            margin: 0;
-        }
+        input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 
-        /* Custom scrollbar */
         ::-webkit-scrollbar { width: 8px; height: 8px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
 
-        /* Focus visible for accessibility */
         .focus-ring:focus-visible {
             outline: none;
             ring: 2px;
@@ -143,7 +134,6 @@
             ring-color: #0057A3;
         }
 
-        /* Input field base */
         .input-field {
             transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
         }
@@ -152,14 +142,11 @@
             box-shadow: 0 0 0 3px rgba(0, 87, 163, 0.15);
         }
 
-        /* Card entrance animation */
         @keyframes slideUpFade {
             from { opacity: 0; transform: translateY(16px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .animate-slide-up {
-            animation: slideUpFade 500ms ease-out forwards;
-        }
+        .animate-slide-up { animation: slideUpFade 500ms ease-out forwards; }
         .animate-slide-up-delay-1 { animation-delay: 60ms; opacity: 0; }
         .animate-slide-up-delay-2 { animation-delay: 120ms; opacity: 0; }
         .animate-slide-up-delay-3 { animation-delay: 180ms; opacity: 0; }
@@ -167,115 +154,66 @@
         .animate-slide-up-delay-5 { animation-delay: 300ms; opacity: 0; }
         .animate-slide-up-delay-6 { animation-delay: 360ms; opacity: 0; }
 
-        /* Progress bar animation */
         @keyframes fillBar {
             from { width: 0%; }
             to { width: var(--progress-width); }
         }
-        .progress-fill {
-            animation: fillBar 1000ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
-        }
+        .progress-fill { animation: fillBar 1000ms cubic-bezier(0.4, 0, 0.2, 1) forwards; }
 
-        /* Toast notification */
-        @keyframes toastIn {
-            from { opacity: 0; transform: translateX(100%) translateY(-50%); }
-            to { opacity: 1; transform: translateX(0) translateY(-50%); }
-        }
-        @keyframes toastOut {
-            from { opacity: 1; transform: translateX(0) translateY(-50%); }
-            to { opacity: 0; transform: translateX(100%) translateY(-50%); }
-        }
+        @keyframes toastIn { from { opacity: 0; transform: translateX(100%) translateY(-50%); } to { opacity: 1; transform: translateX(0) translateY(-50%); } }
+        @keyframes toastOut { from { opacity: 1; transform: translateX(0) translateY(-50%); } to { opacity: 0; transform: translateX(100%) translateY(-50%); } }
         .toast-enter { animation: toastIn 300ms ease-out; }
         .toast-exit { animation: toastOut 200ms ease-in; }
 
-        /* Count up animation */
-        @keyframes countUp {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .count-up {
-            animation: countUp 500ms ease-out forwards;
-        }
+        @keyframes countUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .count-up { animation: countUp 500ms ease-out forwards; }
 
-        /* Pulse animation for primary button */
-        @keyframes pulseSoft {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(0, 168, 232, 0.4); }
-            50% { box-shadow: 0 0 0 8px rgba(0, 168, 232, 0); }
-        }
-        .btn-primary:active {
-            transform: scale(0.98);
-        }
+        .btn-primary:active { transform: scale(0.98); }
 
-        /* Segmented control */
-        .segmented-control {
-            background: #F1F5F9;
-            border-radius: 1rem;
-            padding: 3px;
-        }
-        .segmented-btn {
-            border-radius: 0.75rem;
-            transition: all 150ms ease;
-        }
-        .segmented-btn.active {
-            background: #FFFFFF;
-            box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.08), 0 1px 2px -1px rgba(15, 23, 42, 0.08);
-            color: #003B71;
-        }
-        .segmented-btn:not(.active) {
-            color: #64748B;
-        }
-        .segmented-btn:not(.active):hover {
-            color: #334155;
-        }
+        .segmented-control { background: #F1F5F9; border-radius: 1rem; padding: 3px; }
+        .segmented-btn { border-radius: 0.75rem; transition: all 150ms ease; }
+        .segmented-btn.active { background: #FFFFFF; box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.08), 0 1px 2px -1px rgba(15, 23, 42, 0.08); color: #003B71; }
+        .segmented-btn:not(.active) { color: #64748B; }
+        .segmented-btn:not(.active):hover { color: #334155; }
 
-        /* Glassmorphism for hero card modules */
-        .glass-module {
-            background: rgba(255, 255, 255, 0.12);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-        }
+        .glass-module { background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.18); }
 
-        /* Safe area insets */
         .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0); }
         .safe-top { padding-top: env(safe-area-inset-top, 0); }
 
-        /* Tap highlight removal */
         * { -webkit-tap-highlight-color: transparent; }
 
-        /* Select styling */
-        select.input-field {
-            background-image: none;
-            padding-right: 3rem;
-        }
+        select.input-field { background-image: none; padding-right: 3rem; }
 
-        /* Print styles */
-        @media print {
-            .no-print { display: none !important; }
-            main { padding-bottom: 0 !important; }
-        }
+        /* Vehicle selector dropdown */
+        .vehicle-option { padding: 8px 12px; }
+        .vehicle-option:hover { background: #F1F5F9; }
+        .vehicle-option.selected { background: #E8F1FA; color: #003B71; font-weight: 600; }
+
+        /* Distance calculation loading */
+        .distance-loading { display: inline-flex; align-items: center; gap: 6px; color: #0057A3; font-size: 12px; }
+        .spinner { width: 14px; height: 14px; border: 2px solid #E8F1FA; border-top-color: #0057A3; border-radius: 50%; animation: spin 0.8s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        @media print { .no-print { display: none !important; } main { padding-bottom: 0 !important; } }
     </style>
 </head>
 <body class="bg-surface-50 text-surface-900 font-sans antialiased min-h-screen">
-    <!-- App Root -->
     <div id="app" class="min-h-screen flex flex-col">
         
-        <!-- ===== HEADER ===== -->
+        <!-- HEADER -->
         <header class="bg-gradient-to-r from-[#002855] via-[#003B71] to-[#0057A3] text-white sticky top-0 z-40 safe-top no-print">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center justify-between h-16 sm:h-14 gap-4">
-                    <!-- Brand -->
                     <div class="flex items-center gap-3">
                         <div class="p-2 bg-white/10 rounded-xl backdrop-blur-sm">
                             <i data-lucide="navigation" class="w-6 h-6 text-accent-500" aria-hidden="true"></i>
                         </div>
                         <div>
                             <h1 class="text-lg sm:text-xl font-bold tracking-tight">RindeViaje</h1>
-                            <p class="text-xs text-white/70 font-medium">Calculadora de viajes corporativa</p>
+                            <p class="text-xs text-white/70 font-medium">Calculadora de viajes en auto · Familiares y amigos</p>
                         </div>
                     </div>
-                    
-                    <!-- Date Badge -->
                     <div id="headerDateBadge" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 bg-white/10 backdrop-blur-sm rounded-full border border-white/10 text-xs font-medium">
                         <i data-lucide="calendar" class="w-3.5 h-3.5" aria-hidden="true"></i>
                         <span id="headerDateText">Cargando precios...</span>
@@ -284,73 +222,45 @@
             </div>
         </header>
 
-        <!-- ===== MAIN CONTENT ===== -->
+        <!-- MAIN -->
         <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-8 pb-24 lg:pb-12">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 
-                <!-- LEFT COLUMN: MODULES (8/12 on desktop) -->
+                <!-- LEFT COLUMN -->
                 <div class="lg:col-span-8 space-y-5">
                     
-                    <!-- MODULE 1: TRIP CONFIGURATION -->
+                    <!-- MODULE 1: TRIP CONFIG -->
                     <section class="bg-surface-100 border border-slate-100 rounded-3xl shadow-card p-5 sm:p-6 animate-slide-up animate-slide-up-delay-1" aria-labelledby="tripConfigTitle">
                         <header class="flex items-center justify-between mb-5">
                             <h2 id="tripConfigTitle" class="flex items-center gap-2 text-base sm:text-lg font-semibold text-surface-900">
                                 <span class="p-2 bg-brand-50 text-brand-700 rounded-xl">
-                                    <i data-lucide="briefcase" class="w-5 h-5" aria-hidden="true"></i>
+                                    <i data-lucide="users" class="w-5 h-5" aria-hidden="true"></i>
                                 </span>
                                 Configuración del viaje
                             </h2>
                         </header>
-                        
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-                            <!-- Trip Name -->
                             <div class="sm:col-span-2 lg:col-span-2">
                                 <label for="tripName" class="block text-sm font-medium text-surface-600 mb-2">Nombre del viaje <span class="text-surface-400 font-normal">(opcional)</span></label>
                                 <div class="relative">
                                     <i data-lucide="map-pin" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-surface-400" aria-hidden="true"></i>
-                                    <input 
-                                        type="text" 
-                                        id="tripName" 
-                                        placeholder="Ej: Traslado ejecutivo a Mendoza"
-                                        class="input-field w-full pl-12 pr-4 py-3.5 text-base bg-surface-100 border border-slate-200 rounded-2xl placeholder:text-surface-400 focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
-                                        aria-describedby="tripNameHelp"
-                                    >
+                                    <input type="text" id="tripName" placeholder="Ej: Vacaciones en Bariloche" class="input-field w-full pl-12 pr-4 py-3.5 text-base bg-surface-100 border border-slate-200 rounded-2xl placeholder:text-surface-400 focus:ring-2 focus:ring-brand-500 focus:border-brand-500" aria-describedby="tripNameHelp">
                                 </div>
                                 <p id="tripNameHelp" class="mt-1.5 text-xs text-surface-500">Solo para referencia, no afecta cálculos</p>
                             </div>
-
-                            <!-- Travelers -->
                             <div>
                                 <label for="travelers" class="block text-sm font-medium text-surface-600 mb-2">Viajeros</label>
                                 <div class="relative">
                                     <i data-lucide="users" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-surface-400" aria-hidden="true"></i>
-                                    <input 
-                                        type="number" 
-                                        id="travelers" 
-                                        min="1" 
-                                        max="20"
-                                        value="1"
-                                        class="input-field w-full pl-12 pr-4 py-3.5 text-base text-center bg-surface-100 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 tabular-nums"
-                                        aria-describedby="travelersHelp"
-                                    >
+                                    <input type="number" id="travelers" min="1" max="20" value="1" class="input-field w-full pl-12 pr-4 py-3.5 text-base text-center bg-surface-100 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 tabular-nums" aria-describedby="travelersHelp">
                                 </div>
                                 <p id="travelersHelp" class="mt-1.5 text-xs text-surface-500">Divide el total automáticamente</p>
                             </div>
-
-                            <!-- Days -->
                             <div>
                                 <label for="days" class="block text-sm font-medium text-surface-600 mb-2">Días <span class="text-surface-400 font-normal">(opcional)</span></label>
                                 <div class="relative">
                                     <i data-lucide="calendar" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-surface-400" aria-hidden="true"></i>
-                                    <input 
-                                        type="number" 
-                                        id="days" 
-                                        min="0" 
-                                        max="365"
-                                        placeholder="0"
-                                        class="input-field w-full pl-12 pr-4 py-3.5 text-base text-center bg-surface-100 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 tabular-nums"
-                                        aria-describedby="daysHelp"
-                                    >
+                                    <input type="number" id="days" min="0" max="365" placeholder="0" class="input-field w-full pl-12 pr-4 py-3.5 text-base text-center bg-surface-100 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 tabular-nums" aria-describedby="daysHelp">
                                 </div>
                                 <p id="daysHelp" class="mt-1.5 text-xs text-surface-500">Para estimar comida/alojamiento</p>
                             </div>
@@ -370,59 +280,54 @@
                         </header>
 
                         <div class="space-y-5">
-                            <!-- Distance -->
+                            <!-- VEHICLE SELECTOR -->
+                            <div>
+                                <label class="block text-sm font-medium text-surface-600 mb-2">Mi vehículo <span class="text-surface-400 font-normal">(para autocompletar consumo)</span></label>
+                                <div class="relative">
+                                    <i data-lucide="car" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-surface-400" aria-hidden="true"></i>
+                                    <select id="vehicleModel" class="input-field w-full pl-12 pr-12 py-3.5 text-base bg-surface-100 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 appearance-none" aria-describedby="vehicleHelp">
+                                        <option value="">-- Seleccionar modelo / ingresar manual --</option>
+                                    </select>
+                                    <i data-lucide="chevron-down" class="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-surface-400 pointer-events-none" aria-hidden="true"></i>
+                                </div>
+                                <p id="vehicleHelp" class="mt-1.5 text-xs text-surface-500">Elige tu modelo para autocompletar el consumo, o deja vacío e ingresa manual</p>
+                            </div>
+
+                            <!-- DISTANCE WITH AUTO-CALC -->
                             <div>
                                 <label for="distance" class="block text-sm font-medium text-surface-600 mb-2">Distancia (km)</label>
                                 <div class="relative">
                                     <i data-lucide="navigation-2" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-surface-400" aria-hidden="true"></i>
-                                    <input 
-                                        type="number" 
-                                        id="distance" 
-                                        min="0" 
-                                        step="1"
-                                        placeholder="0"
-                                        class="input-field w-full pl-12 pr-4 py-3.5 text-base text-right bg-surface-100 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 font-mono tabular-nums"
-                                        aria-describedby="distanceHelp"
-                                    >
+                                    <input type="number" id="distance" min="0" step="1" placeholder="0" class="input-field w-full pl-12 pr-4 py-3.5 text-base text-right bg-surface-100 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 font-mono tabular-nums" aria-describedby="distanceHelp">
                                 </div>
-                                <div class="flex items-center justify-between mt-3">
+                                <div class="flex flex-wrap items-center gap-2 mt-3">
                                     <p id="distanceHelp" class="text-xs text-surface-500">Kilómetros de ida</p>
-                                    <button 
-                                        id="doubleDistanceBtn"
-                                        type="button"
-                                        class="flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-brand-600 hover:bg-brand-50 rounded-2xl transition-all focus-ring"
-                                        aria-label="Multiplicar distancia por 2 (ida y vuelta)"
-                                    >
+                                    <button id="calcDistanceBtn" type="button" class="flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-2xl transition-all focus-ring no-print" aria-label="Calcular distancia con mapa">
+                                        <i data-lucide="map" class="w-4 h-4" aria-hidden="true"></i>
+                                        <span>Calcular ruta</span>
+                                    </button>
+                                    <button id="doubleDistanceBtn" type="button" class="flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-brand-600 hover:bg-brand-50 rounded-2xl transition-all focus-ring" aria-label="Multiplicar distancia por 2 (ida y vuelta)">
                                         <i data-lucide="repeat" class="w-4 h-4" aria-hidden="true"></i>
                                         <span>×2 Ida y vuelta</span>
                                     </button>
+                                    <button id="openMapsBtn" type="button" class="flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-accent-600 hover:bg-accent-50 rounded-2xl transition-all focus-ring no-print" aria-label="Abrir en Google Maps">
+                                        <i data-lucide="external-link" class="w-4 h-4" aria-hidden="true"></i>
+                                        <span>Google Maps</span>
+                                    </button>
                                 </div>
+                                <div id="distanceCalcStatus" class="mt-2 min-h-[20px]" aria-live="polite"></div>
                             </div>
 
-                            <!-- Consumption Unit Selector (Segmented) -->
+                            <!-- CONSUMPTION UNIT -->
                             <div>
                                 <label class="block text-sm font-medium text-surface-600 mb-2">Unidad de consumo</label>
                                 <div class="segmented-control flex gap-1.5" role="radiogroup" aria-label="Seleccionar unidad de consumo">
-                                    <button 
-                                        type="button"
-                                        id="unitKmL"
-                                        role="radio"
-                                        aria-checked="true"
-                                        class="segmented-btn active flex-1 flex items-center justify-center gap-2 px-4 py-3.5 font-medium"
-                                        data-unit="kml"
-                                    >
+                                    <button type="button" id="unitKmL" role="radio" aria-checked="true" class="segmented-btn active flex-1 flex items-center justify-center gap-2 px-4 py-3.5 font-medium" data-unit="kml">
                                         <i data-lucide="gauge" class="w-5 h-5 flex-shrink-0" aria-hidden="true"></i>
                                         <span>km por litro</span>
                                         <span class="text-xs text-surface-500 hidden sm:inline">(ej: 12 km/L)</span>
                                     </button>
-                                    <button 
-                                        type="button"
-                                        id="unitL100"
-                                        role="radio"
-                                        aria-checked="false"
-                                        class="segmented-btn flex-1 flex items-center justify-center gap-2 px-4 py-3.5 font-medium"
-                                        data-unit="l100"
-                                    >
+                                    <button type="button" id="unitL100" role="radio" aria-checked="false" class="segmented-btn flex-1 flex items-center justify-center gap-2 px-4 py-3.5 font-medium" data-unit="l100">
                                         <i data-lucide="droplets" class="w-5 h-5 flex-shrink-0" aria-hidden="true"></i>
                                         <span>L/100 km</span>
                                         <span class="text-xs text-surface-500 hidden sm:inline">(ej: 8.3 L/100km)</span>
@@ -430,34 +335,22 @@
                                 </div>
                             </div>
 
-                            <!-- Consumption Value -->
+                            <!-- CONSUMPTION VALUE -->
                             <div>
                                 <label id="consumptionLabel" for="consumption" class="block text-sm font-medium text-surface-600 mb-2">Consumo: <span id="consumptionUnitText" class="font-normal">km por litro</span></label>
                                 <div class="relative">
-                                    <i data-lucide="car" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-surface-400" aria-hidden="true"></i>
-                                    <input 
-                                        type="number" 
-                                        id="consumption" 
-                                        min="0.1" 
-                                        step="0.1"
-                                        placeholder="12"
-                                        class="input-field w-full pl-12 pr-4 py-3.5 text-base text-right bg-surface-100 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 font-mono tabular-nums"
-                                        aria-describedby="consumptionHelp"
-                                    >
+                                    <i data-lucide="gauge" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-surface-400" aria-hidden="true"></i>
+                                    <input type="number" id="consumption" min="0.1" step="0.1" placeholder="12" class="input-field w-full pl-12 pr-4 py-3.5 text-base text-right bg-surface-100 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 font-mono tabular-nums" aria-describedby="consumptionHelp">
                                 </div>
-                                <p id="consumptionHelp" class="mt-1.5 text-xs text-surface-500">Rendimiento de tu vehículo</p>
+                                <p id="consumptionHelp" class="mt-1.5 text-xs text-surface-500">Se autocompleta al elegir vehículo, o ingresalo manual</p>
                             </div>
 
-                            <!-- Fuel Type Selector (Reference Prices) -->
+                            <!-- FUEL TYPE SELECTOR -->
                             <div>
-                                <label for="fuelType" class="block text-sm font-medium text-surface-600 mb-2">Tipo de combustible <span class="text-surface-400 font-normal">(precios de referencia)</span></label>
+                                <label for="fuelType" class="block text-sm font-medium text-surface-600 mb-2">Tipo de combustible <span class="text-surface-400 font-normal">(precios de referencia YPF)</span></label>
                                 <div class="relative">
                                     <i data-lucide="fuel" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-surface-400" aria-hidden="true"></i>
-                                    <select 
-                                        id="fuelType"
-                                        class="input-field w-full pl-12 pr-12 py-3.5 text-base bg-surface-100 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 appearance-none"
-                                        aria-describedby="fuelTypeHelp"
-                                    >
+                                    <select id="fuelType" class="input-field w-full pl-12 pr-12 py-3.5 text-base bg-surface-100 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 appearance-none" aria-describedby="fuelTypeHelp">
                                         <option value="">-- Seleccionar tipo --</option>
                                     </select>
                                     <i data-lucide="chevron-down" class="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-surface-400 pointer-events-none" aria-hidden="true"></i>
@@ -466,25 +359,17 @@
                                 <p id="fuelPriceDate" class="mt-1.5 text-xs text-surface-400 hidden" aria-live="polite"></p>
                             </div>
 
-                            <!-- Fuel Price -->
+                            <!-- FUEL PRICE -->
                             <div>
                                 <label for="fuelPrice" class="block text-sm font-medium text-surface-600 mb-2">Precio por litro ($)</label>
                                 <div class="relative">
                                     <i data-lucide="dollar-sign" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-surface-400" aria-hidden="true"></i>
-                                    <input 
-                                        type="number" 
-                                        id="fuelPrice" 
-                                        min="0" 
-                                        step="0.01"
-                                        placeholder="0.00"
-                                        class="input-field w-full pl-12 pr-4 py-3.5 text-base text-right bg-surface-100 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 font-mono tabular-nums"
-                                        aria-describedby="fuelPriceHelp"
-                                    >
+                                    <input type="number" id="fuelPrice" min="0" step="0.01" placeholder="0.00" class="input-field w-full pl-12 pr-4 py-3.5 text-base text-right bg-surface-100 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 font-mono tabular-nums" aria-describedby="fuelPriceHelp">
                                 </div>
                                 <p id="fuelPriceHelp" class="mt-1.5 text-xs text-surface-500">Editable manualmente según tu estación</p>
                             </div>
 
-                            <!-- Fuel Results -->
+                            <!-- FUEL RESULTS -->
                             <div class="grid grid-cols-2 gap-4 pt-2 border-t border-slate-100 bg-surface-50 rounded-2xl p-4">
                                 <div class="text-center">
                                     <p class="text-xs font-semibold text-surface-500 uppercase tracking-wider mb-1">Litros estimados</p>
@@ -509,62 +394,25 @@
                             </h2>
                         </header>
                         <div class="space-y-5">
-                            <!-- Vehicle Rental -->
                             <div>
                                 <label for="rentalCost" class="block text-sm font-medium text-surface-600 mb-2">Alquiler de vehículo <span class="text-surface-400 font-normal">(total $)</span></label>
                                 <div class="relative">
                                     <i data-lucide="car" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-surface-400" aria-hidden="true"></i>
-                                    <input 
-                                        type="number" 
-                                        id="rentalCost" 
-                                        min="0" 
-                                        step="100"
-                                        placeholder="0"
-                                        class="input-field w-full pl-12 pr-4 py-3.5 text-base text-right bg-surface-100 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 font-mono tabular-nums"
-                                    >
+                                    <input type="number" id="rentalCost" min="0" step="100" placeholder="0" class="input-field w-full pl-12 pr-4 py-3.5 text-base text-right bg-surface-100 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 font-mono tabular-nums">
                                 </div>
                             </div>
-
-                            <!-- Accommodation Mode (Segmented) -->
                             <div>
                                 <label class="block text-sm font-medium text-surface-600 mb-2">Alojamiento</label>
                                 <div class="segmented-control flex gap-1.5 mb-3" role="radiogroup" aria-label="Tipo de costo de alojamiento">
-                                    <button 
-                                        type="button"
-                                        id="stayTotal"
-                                        role="radio"
-                                        aria-checked="true"
-                                        class="segmented-btn active flex-1 px-4 py-3 font-medium"
-                                        data-mode="total"
-                                    >
-                                        Monto total
-                                    </button>
-                                    <button 
-                                        type="button"
-                                        id="stayPerNight"
-                                        role="radio"
-                                        aria-checked="false"
-                                        class="segmented-btn flex-1 px-4 py-3 font-medium"
-                                        data-mode="perNight"
-                                    >
-                                        Precio por noche
-                                    </button>
+                                    <button type="button" id="stayTotal" role="radio" aria-checked="true" class="segmented-btn active flex-1 px-4 py-3 font-medium" data-mode="total">Monto total</button>
+                                    <button type="button" id="stayPerNight" role="radio" aria-checked="false" class="segmented-btn flex-1 px-4 py-3 font-medium" data-mode="perNight">Precio por noche</button>
                                 </div>
                                 <div class="relative">
                                     <i data-lucide="bed" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-surface-400" aria-hidden="true"></i>
-                                    <input 
-                                        type="number" 
-                                        id="stayCost" 
-                                        min="0" 
-                                        step="100"
-                                        placeholder="0"
-                                        class="input-field w-full pl-12 pr-4 py-3.5 text-base text-right bg-surface-100 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 font-mono tabular-nums"
-                                    >
+                                    <input type="number" id="stayCost" min="0" step="100" placeholder="0" class="input-field w-full pl-12 pr-4 py-3.5 text-base text-right bg-surface-100 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 font-mono tabular-nums">
                                 </div>
                                 <p id="stayHelp" class="mt-1.5 text-xs text-surface-500">Se multiplica por días si eliges "Precio por noche"</p>
                             </div>
-
-                            <!-- Accommodation Result -->
                             <div class="bg-surface-50 rounded-2xl p-4 border border-slate-100">
                                 <div class="flex items-center justify-between">
                                     <span class="text-sm font-medium text-surface-600">Total alojamiento + alquiler</span>
@@ -585,82 +433,36 @@
                             </h2>
                         </header>
                         <div class="space-y-5">
-                            <!-- Tolls -->
                             <div>
                                 <label for="tolls" class="block text-sm font-medium text-surface-600 mb-2">Peajes estimados ($)</label>
                                 <div class="relative">
                                     <i data-lucide="credit-card" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-surface-400" aria-hidden="true"></i>
-                                    <input 
-                                        type="number" 
-                                        id="tolls" 
-                                        min="0" 
-                                        step="100"
-                                        placeholder="0"
-                                        class="input-field w-full pl-12 pr-4 py-3.5 text-base text-right bg-surface-100 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 font-mono tabular-nums"
-                                    >
+                                    <input type="number" id="tolls" min="0" step="100" placeholder="0" class="input-field w-full pl-12 pr-4 py-3.5 text-base text-right bg-surface-100 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 font-mono tabular-nums">
                                 </div>
                             </div>
-
-                            <!-- Food Mode (Segmented) -->
                             <div>
                                 <label class="block text-sm font-medium text-surface-600 mb-2">Comida y bebidas</label>
                                 <div class="segmented-control flex gap-1.5 mb-3" role="radiogroup" aria-label="Tipo de costo de comida">
-                                    <button 
-                                        type="button"
-                                        id="foodTotal"
-                                        role="radio"
-                                        aria-checked="true"
-                                        class="segmented-btn active flex-1 px-4 py-3 font-medium"
-                                        data-mode="total"
-                                    >
-                                        Monto total
-                                    </button>
-                                    <button 
-                                        type="button"
-                                        id="foodPerDayPerson"
-                                        role="radio"
-                                        aria-checked="false"
-                                        class="segmented-btn flex-1 px-4 py-3 font-medium"
-                                        data-mode="perDayPerson"
-                                    >
-                                        Por día y persona
-                                    </button>
+                                    <button type="button" id="foodTotal" role="radio" aria-checked="true" class="segmented-btn active flex-1 px-4 py-3 font-medium" data-mode="total">Monto total</button>
+                                    <button type="button" id="foodPerDayPerson" role="radio" aria-checked="false" class="segmented-btn flex-1 px-4 py-3 font-medium" data-mode="perDayPerson">Por día y persona</button>
                                 </div>
                                 <div class="relative">
                                     <i data-lucide="utensils" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-surface-400" aria-hidden="true"></i>
-                                    <input 
-                                        type="number" 
-                                        id="foodCost" 
-                                        min="0" 
-                                        step="100"
-                                        placeholder="0"
-                                        class="input-field w-full pl-12 pr-4 py-3.5 text-base text-right bg-surface-100 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 font-mono tabular-nums"
-                                    >
+                                    <input type="number" id="foodCost" min="0" step="100" placeholder="0" class="input-field w-full pl-12 pr-4 py-3.5 text-base text-right bg-surface-100 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 font-mono tabular-nums">
                                 </div>
                                 <p id="foodHelp" class="mt-1.5 text-xs text-surface-500">Se multiplica por días × viajeros si eliges "Por día y persona"</p>
                             </div>
-
-                            <!-- Dynamic Extra Expenses -->
                             <div>
                                 <div class="flex items-center justify-between mb-3">
                                     <label class="text-sm font-medium text-surface-600">Gastos extra</label>
-                                    <button 
-                                        id="addExtraBtn"
-                                        type="button"
-                                        class="flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-brand-600 hover:bg-brand-50 rounded-2xl transition-all focus-ring"
-                                        aria-label="Agregar gasto extra"
-                                    >
+                                    <button id="addExtraBtn" type="button" class="flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-brand-600 hover:bg-brand-50 rounded-2xl transition-all focus-ring" aria-label="Agregar gasto extra">
                                         <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
                                         Agregar
                                     </button>
                                 </div>
-                                <div id="extraExpensesList" class="space-y-3 min-h-[60px]">
-                                    <!-- Extra expenses inserted here -->
-                                </div>
+                                <div id="extraExpensesList" class="space-y-3 min-h-[60px]"></div>
                                 <p class="text-xs text-surface-500">Elementos personalizados: souvenirs, excursiones, emergencias, etc.</p>
                             </div>
-
-                            <!-- Other Expenses Total -->
                             <div class="bg-surface-50 rounded-2xl p-4 border border-slate-100">
                                 <div class="flex items-center justify-between">
                                     <span class="text-sm font-medium text-surface-600">Total otros gastos</span>
@@ -672,16 +474,14 @@
 
                 </div>
 
-                <!-- RIGHT COLUMN: SUMMARY PANEL (4/12 on desktop, sticky) -->
+                <!-- RIGHT COLUMN: SUMMARY -->
                 <div class="lg:col-span-4 animate-slide-up animate-slide-up-delay-5">
                     <aside id="summaryPanel" class="sticky top-20 lg:top-24 h-fit" aria-labelledby="summaryTitle">
                         
-                        <!-- DESKTOP HERO SUMMARY CARD -->
+                        <!-- DESKTOP HERO -->
                         <div class="hidden lg:block bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 rounded-3xl shadow-elevated p-6 text-white relative overflow-hidden">
-                            <!-- Decorative blob -->
                             <div class="absolute top-0 right-0 w-48 h-48 bg-accent-500/20 rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2"></div>
                             <div class="absolute bottom-0 left-0 w-48 h-48 bg-brand-500/20 rounded-full blur-3xl transform -translate-x-1/2 translate-y-1/2"></div>
-                            
                             <header class="flex items-center justify-between mb-6 relative z-10">
                                 <h2 id="summaryTitle" class="flex items-center gap-2 text-lg font-bold">
                                     <i data-lucide="calculator" class="w-5 h-5 text-accent-500" aria-hidden="true"></i>
@@ -689,14 +489,10 @@
                                 </h2>
                                 <span class="text-xs text-white/60 font-mono tabular-nums" id="lastUpdated">Actualizado ahora</span>
                             </header>
-
-                            <!-- Grand Total -->
                             <div class="relative z-10 mb-6">
                                 <p class="text-xs font-semibold text-white/70 uppercase tracking-wider mb-2">Total estimado del viaje</p>
                                 <p id="grandTotal" class="text-5xl sm:text-6xl font-extrabold font-mono tabular-nums count-up" aria-live="polite">$0</p>
                             </div>
-
-                            <!-- Glass Modules Row -->
                             <div class="grid grid-cols-2 gap-4 relative z-10 mb-6">
                                 <div class="glass-module rounded-2xl p-4 text-center">
                                     <p class="text-xs font-semibold text-white/70 uppercase tracking-wider mb-1">Por persona</p>
@@ -707,8 +503,6 @@
                                     <p id="summaryLiters" class="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums count-up text-accent-500" aria-live="polite">0,00</p>
                                 </div>
                             </div>
-
-                            <!-- Fuel Detail -->
                             <div class="relative z-10 mb-6 pt-4 border-t border-white/10">
                                 <div class="flex items-center justify-between mb-3">
                                     <p class="text-sm font-medium text-white/80 flex items-center gap-2">
@@ -717,186 +511,153 @@
                                     </p>
                                 </div>
                                 <div class="grid grid-cols-2 gap-4">
-                                    <div class="text-center">
-                                        <p class="text-2xl font-bold text-accent-500 font-mono tabular-nums count-up" id="summaryFuelLiters">0,00</p>
-                                        <p class="text-xs text-white/60">Litros</p>
-                                    </div>
-                                    <div class="text-center">
-                                        <p class="text-2xl font-bold font-mono tabular-nums count-up" id="summaryFuelCost">$0</p>
-                                        <p class="text-xs text-white/60">Costo</p>
-                                    </div>
+                                    <div class="text-center"><p class="text-2xl font-bold text-accent-500 font-mono tabular-nums count-up" id="summaryFuelLiters">0,00</p><p class="text-xs text-white/60">Litros</p></div>
+                                    <div class="text-center"><p class="text-2xl font-bold font-mono tabular-nums count-up" id="summaryFuelCost">$0</p><p class="text-xs text-white/60">Costo</p></div>
                                 </div>
                             </div>
-
-                            <!-- Breakdown Chart -->
                             <div class="relative z-10 mb-6">
-                                <p class="text-sm font-semibold text-white/80 mb-4 flex items-center gap-2">
-                                    <i data-lucide="pie-chart" class="w-4 h-4 text-accent-500" aria-hidden="true"></i>
-                                    Desglose por categoría
-                                </p>
-                                <div class="space-y-3" id="breakdownBars">
-                                    <!-- Bars inserted by JS -->
-                                </div>
+                                <p class="text-sm font-semibold text-white/80 mb-4 flex items-center gap-2"><i data-lucide="pie-chart" class="w-4 h-4 text-accent-500" aria-hidden="true"></i> Desglose por categoría</p>
+                                <div class="space-y-3" id="breakdownBars"></div>
                             </div>
-
-                            <!-- Copy Button -->
-                            <button 
-                                id="copySummaryBtn"
-                                class="w-full btn-primary flex items-center justify-center gap-3 px-6 py-4 bg-white text-brand-700 font-bold text-base rounded-2xl transition-all hover:bg-white/90 focus-ring shadow-lg shadow-white/10"
-                                aria-label="Copiar resumen para WhatsApp"
-                            >
+                            <button id="copySummaryBtn" class="w-full btn-primary flex items-center justify-center gap-3 px-6 py-4 bg-white text-brand-700 font-bold text-base rounded-2xl transition-all hover:bg-white/90 focus-ring shadow-lg shadow-white/10" aria-label="Copiar resumen para WhatsApp">
                                 <i data-lucide="copy" class="w-5 h-5" aria-hidden="true"></i>
                                 Copiar resumen para WhatsApp
                             </button>
                         </div>
 
-                        <!-- MOBILE STICKY SUMMARY -->
+                        <!-- MOBILE SUMMARY -->
                         <div class="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-surface-100 border-t border-slate-200 rounded-t-3xl shadow-[0_-10px_30px_rgba(0,0,0,0.08)] transform transition-transform duration-300 ease-out" id="mobileSummary" style="transform: translateY(calc(100% - 88px));">
                             <div class="drag-handle w-10 h-1.5 bg-slate-300 rounded-full mx-auto mt-3 mb-2" aria-hidden="true"></div>
                             <div class="px-5 pb-safe-bottom">
-                                <!-- Collapsed View -->
                                 <div id="mobileCollapsed" class="flex items-center justify-between py-3">
-                                    <div>
-                                        <p class="text-xs font-medium text-surface-500 uppercase tracking-wider">Total viaje</p>
-                                        <p id="mobileGrandTotal" class="text-3xl font-extrabold text-brand-700 font-mono tabular-nums">$0</p>
-                                    </div>
-                                    <div class="text-right">
-                                        <p class="text-xs font-medium text-surface-500 uppercase tracking-wider">Por persona</p>
-                                        <p id="mobilePerPerson" class="text-3xl font-extrabold text-surface-900 font-mono tabular-nums">$0</p>
-                                    </div>
+                                    <div><p class="text-xs font-medium text-surface-500 uppercase tracking-wider">Total viaje</p><p id="mobileGrandTotal" class="text-3xl font-extrabold text-brand-700 font-mono tabular-nums">$0</p></div>
+                                    <div class="text-right"><p class="text-xs font-medium text-surface-500 uppercase tracking-wider">Por persona</p><p id="mobilePerPerson" class="text-3xl font-extrabold text-surface-900 font-mono tabular-nums">$0</p></div>
                                 </div>
-
-                                <!-- Expanded View -->
                                 <div id="mobileExpanded" class="hidden pt-4 pb-6 space-y-5 border-t border-slate-100">
-                                    <div class="flex items-center justify-between">
-                                        <h3 class="text-lg font-bold text-surface-900">Detalle</h3>
-                                        <button 
-                                            id="toggleMobileSummary"
-                                            class="p-2 rounded-xl text-surface-500 hover:bg-surface-200 transition-colors"
-                                            aria-label="Contraer resumen"
-                                            aria-expanded="true"
-                                        >
-                                            <i data-lucide="chevron-down" class="w-5 h-5" id="mobileChevron"></i>
-                                        </button>
-                                    </div>
-                                    
+                                    <div class="flex items-center justify-between"><h3 class="text-lg font-bold text-surface-900">Detalle</h3><button id="toggleMobileSummary" class="p-2 rounded-xl text-surface-500 hover:bg-surface-200 transition-colors" aria-label="Contraer resumen" aria-expanded="true"><i data-lucide="chevron-down" class="w-5 h-5" id="mobileChevron"></i></button></div>
                                     <div class="grid grid-cols-2 gap-3">
-                                        <div class="bg-surface-50 rounded-2xl p-4 text-center border border-slate-100">
-                                            <p class="text-xs font-medium text-surface-500 uppercase tracking-wider mb-1">Combustible</p>
-                                            <p id="mobileFuelCost" class="text-xl font-bold text-brand-600 font-mono tabular-nums">$0</p>
-                                            <p id="mobileLiters" class="text-xs text-accent-600 font-mono tabular-nums">0 L</p>
-                                        </div>
-                                        <div class="bg-surface-50 rounded-2xl p-4 text-center border border-slate-100">
-                                            <p class="text-xs font-medium text-surface-500 uppercase tracking-wider mb-1">Alojamiento</p>
-                                            <p id="mobileStayCost" class="text-xl font-bold text-surface-900 font-mono tabular-nums">$0</p>
-                                        </div>
-                                        <div class="bg-surface-50 rounded-2xl p-4 text-center border border-slate-100">
-                                            <p class="text-xs font-medium text-surface-500 uppercase tracking-wider mb-1">Comida</p>
-                                            <p id="mobileFoodCost" class="text-xl font-bold text-surface-900 font-mono tabular-nums">$0</p>
-                                        </div>
-                                        <div class="bg-surface-50 rounded-2xl p-4 text-center border border-slate-100">
-                                            <p class="text-xs font-medium text-surface-500 uppercase tracking-wider mb-1">Otros</p>
-                                            <p id="mobileOtherCost" class="text-xl font-bold text-surface-900 font-mono tabular-nums">$0</p>
-                                        </div>
+                                        <div class="bg-surface-50 rounded-2xl p-4 text-center border border-slate-100"><p class="text-xs font-medium text-surface-500 uppercase tracking-wider mb-1">Combustible</p><p id="mobileFuelCost" class="text-xl font-bold text-brand-600 font-mono tabular-nums">$0</p><p id="mobileLiters" class="text-xs text-accent-600 font-mono tabular-nums">0 L</p></div>
+                                        <div class="bg-surface-50 rounded-2xl p-4 text-center border border-slate-100"><p class="text-xs font-medium text-surface-500 uppercase tracking-wider mb-1">Alojamiento</p><p id="mobileStayCost" class="text-xl font-bold text-surface-900 font-mono tabular-nums">$0</p></div>
+                                        <div class="bg-surface-50 rounded-2xl p-4 text-center border border-slate-100"><p class="text-xs font-medium text-surface-500 uppercase tracking-wider mb-1">Comida</p><p id="mobileFoodCost" class="text-xl font-bold text-surface-900 font-mono tabular-nums">$0</p></div>
+                                        <div class="bg-surface-50 rounded-2xl p-4 text-center border border-slate-100"><p class="text-xs font-medium text-surface-500 uppercase tracking-wider mb-1">Otros</p><p id="mobileOtherCost" class="text-xl font-bold text-surface-900 font-mono tabular-nums">$0</p></div>
                                     </div>
-                                    
-                                    <button 
-                                        id="mobileCopyBtn"
-                                        class="w-full btn-primary flex items-center justify-center gap-3 px-6 py-3.5 bg-accent-500 text-white font-bold rounded-2xl transition-all hover:bg-accent-600 focus-ring shadow-lg shadow-accent-500/30"
-                                    >
-                                        <i data-lucide="copy" class="w-5 h-5" aria-hidden="true"></i>
-                                        Copiar para WhatsApp
-                                    </button>
+                                    <button id="mobileCopyBtn" class="w-full btn-primary flex items-center justify-center gap-3 px-6 py-3.5 bg-accent-500 text-white font-bold rounded-2xl transition-all hover:bg-accent-600 focus-ring shadow-lg shadow-accent-500/30"><i data-lucide="copy" class="w-5 h-5" aria-hidden="true"></i> Copiar para WhatsApp</button>
                                 </div>
                             </div>
                         </div>
-
-                        <!-- FAB for Mobile Summary (backup) -->
-                        <button 
-                            id="fabSummary"
-                            class="lg:hidden fixed bottom-20 right-5 z-40 p-4 bg-brand-700 text-white rounded-2xl shadow-elevated focus-ring no-print"
-                            aria-label="Ver resumen completo"
-                            aria-expanded="false"
-                        >
-                            <i data-lucide="calculator" class="w-6 h-6" aria-hidden="true"></i>
-                        </button>
+                        <button id="fabSummary" class="lg:hidden fixed bottom-20 right-5 z-40 p-4 bg-brand-700 text-white rounded-2xl shadow-elevated focus-ring no-print" aria-label="Ver resumen completo" aria-expanded="false"><i data-lucide="calculator" class="w-6 h-6" aria-hidden="true"></i></button>
                     </aside>
                 </div>
             </div>
         </main>
     </div>
 
-    <!-- Toast Container -->
+    <!-- TOAST -->
     <div id="toastContainer" class="fixed bottom-6 right-4 sm:right-6 z-50 flex flex-col gap-2" aria-live="polite" aria-atomic="true"></div>
 
-    <!-- Lucide Icons Initialization & App Script -->
+    <!-- MODAL FOR DISTANCE CALCULATION -->
+    <div id="distanceModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-sm p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="bg-surface-100 rounded-3xl shadow-elevated w-full max-w-lg max-h-[90vh] overflow-y-auto animate-slide-up">
+            <div class="p-5 sm:p-6 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-surface-100 z-10 rounded-t-3xl">
+                <h3 id="modalTitle" class="text-lg font-bold text-surface-900 flex items-center gap-2"><i data-lucide="map" class="w-5 h-5 text-brand-600" aria-hidden="true"></i> Calcular distancia</h3>
+                <button id="closeModalBtn" class="p-2 rounded-xl text-surface-500 hover:bg-surface-200 transition-colors focus-ring" aria-label="Cerrar"><i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i></button>
+            </div>
+            <div class="p-5 sm:p-6 space-y-4">
+                <p class="text-sm text-surface-600">Ingresá origen y destino para calcular los kilómetros automáticamente (usa OpenStreetMap, gratis y sin API key).</p>
+                <div>
+                    <label for="originInput" class="block text-sm font-medium text-surface-600 mb-2">Origen</label>
+                    <div class="relative"><i data-lucide="map-pin" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-surface-400" aria-hidden="true"></i><input type="text" id="originInput" placeholder="Ej: CABA, Buenos Aires" class="input-field w-full pl-12 pr-4 py-3.5 text-base bg-surface-50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-brand-500" autocomplete="off"></div>
+                </div>
+                <div>
+                    <label for="destinationInput" class="block text-sm font-medium text-surface-600 mb-2">Destino</label>
+                    <div class="relative"><i data-lucide="flag" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-surface-400" aria-hidden="true"></i><input type="text" id="destinationInput" placeholder="Ej: Bariloche, Río Negro" class="input-field w-full pl-12 pr-4 py-3.5 text-base bg-surface-50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-brand-500" autocomplete="off"></div>
+                </div>
+                <div id="routeSuggestions" class="hidden space-y-2 max-h-40 overflow-y-auto"></div>
+                <div class="flex gap-3 pt-2">
+                    <button id="calcRouteBtn" class="flex-1 btn-primary flex items-center justify-center gap-2 px-4 py-3 bg-brand-600 text-white font-bold rounded-2xl transition-all hover:bg-brand-700 focus-ring disabled:opacity-50 disabled:cursor-not-allowed"><i data-lucide="navigation" class="w-5 h-5" aria-hidden="true"></i><span>Calcular ruta</span></button>
+                    <button id="swapRouteBtn" type="button" class="px-4 py-3 text-surface-600 hover:bg-surface-200 rounded-2xl transition-colors focus-ring" aria-label="Invertir origen y destino"><i data-lucide="arrow-up-down" class="w-5 h-5" aria-hidden="true"></i></button>
+                </div>
+                <p id="routeResult" class="text-sm text-surface-600 min-h-[20px]" aria-live="polite"></p>
+            </div>
+        </div>
+    </div>
+
     <script>
-        // Initialize Lucide icons
         lucide.createIcons();
 
-        // ============================================
-        // STATE MANAGEMENT
-        // ============================================
-        const STORAGE_KEY = 'rindeviaje_data';
-        const STORAGE_VERSION = 1;
+        // ===== VEHICLE DATABASE (Modelos comunes Argentina con consumo estimado km/L) =====
+        const VEHICLES = [
+            // Segmento A/B - Ciudadanos
+            { id: 'vw_gol', name: 'VW Gol / Voyage', consumption: 14.5, fuel: 'nafta' },
+            { id: 'chevrolet_onix', name: 'Chevrolet Onix / Prisma', consumption: 15.2, fuel: 'nafta' },
+            { id: 'ford_ka', name: 'Ford Ka / Ka+', consumption: 14.8, fuel: 'nafta' },
+            { id: 'fiat_cronos', name: 'Fiat Cronos / Argo', consumption: 14.0, fuel: 'nafta' },
+            { id: 'toyota_etios', name: 'Toyota Etios / Yaris', consumption: 15.5, fuel: 'nafta' },
+            { id: 'renault_logan', name: 'Renault Logan / Sandero', consumption: 13.8, fuel: 'nafta' },
+            { id: 'peugeot_208', name: 'Peugeot 208', consumption: 15.0, fuel: 'nafta' },
+            { id: 'nissan_versan', name: 'Nissan Versa / March', consumption: 14.5, fuel: 'nafta' },
+            
+            // Segmento C - Compactos
+            { id: 'vw_virtus', name: 'VW Virtus / Nivus', consumption: 14.0, fuel: 'nafta' },
+            { id: 'chevrolet_cruze', name: 'Chevrolet Cruze', consumption: 13.5, fuel: 'nafta' },
+            { id: 'ford_focus', name: 'Ford Focus', consumption: 13.0, fuel: 'nafta' },
+            { id: 'toyota_corolla', name: 'Toyota Corolla / Corolla Cross', consumption: 14.5, fuel: 'nafta' },
+            { id: 'honda_civic', name: 'Honda Civic', consumption: 13.8, fuel: 'nafta' },
+            { id: 'nissan_sentra', name: 'Nissan Sentra', consumption: 13.2, fuel: 'nafta' },
+            
+            // SUVs / Crossovers
+            { id: 'vw_taos', name: 'VW Taos / T-Cross', consumption: 12.5, fuel: 'nafta' },
+            { id: 'chevrolet_tracker', name: 'Chevrolet Tracker', consumption: 12.8, fuel: 'nafta' },
+            { id: 'ford_ecosport', name: 'Ford EcoSport / Territory', consumption: 11.5, fuel: 'nafta' },
+            { id: 'toyota_corolla_cross', name: 'Toyota Corolla Cross / SW4', consumption: 12.0, fuel: 'nafta' },
+            { id: 'honda_hrv', name: 'Honda HR-V / ZR-V', consumption: 12.5, fuel: 'nafta' },
+            { id: 'jeep_compass', name: 'Jeep Compass / Commander', consumption: 11.0, fuel: 'nafta' },
+            { id: 'renault_duster', name: 'Renault Duster / Oroch', consumption: 11.5, fuel: 'nafta' },
+            { id: 'fiat_pulse', name: 'Fiat Pulse / Fastback', consumption: 12.8, fuel: 'nafta' },
+            
+            // Pickups / Utilitarios (Diesel)
+            { id: 'hilux', name: 'Toyota Hilux', consumption: 10.5, fuel: 'diesel' },
+            { id: 'ranger', name: 'Ford Ranger', consumption: 10.0, fuel: 'diesel' },
+            { id: 's10', name: 'Chevrolet S10', consumption: 10.2, fuel: 'diesel' },
+            { id: 'amarok', name: 'VW Amarok', consumption: 10.5, fuel: 'diesel' },
+            { id: 'frontier', name: 'Nissan Frontier', consumption: 10.0, fuel: 'diesel' },
+            { id: 'l200', name: 'Mitsubishi L200', consumption: 10.3, fuel: 'diesel' },
+            
+            // Comerciales livianos
+            { id: 'fiorino', name: 'Fiat Fiorino / Qubo', consumption: 13.5, fuel: 'nafta' },
+            { id: 'partner', name: 'Peugeot Partner / Citroen Berlingo', consumption: 13.0, fuel: 'nafta' },
+            { id: 'kangoo', name: 'Renault Kangoo', consumption: 12.8, fuel: 'nafta' },
+        ];
 
-        // Default state
+        // ===== STATE MANAGEMENT =====
+        const STORAGE_KEY = 'rindeviaje_data';
+        const STORAGE_VERSION = 2; // Bump version for new fields
+
         const defaultState = {
             version: STORAGE_VERSION,
-            trip: {
-                name: '',
-                travelers: 1,
-                days: 0
-            },
-            fuel: {
-                distance: 0,
-                unit: 'kml', // 'kml' or 'l100'
-                consumption: 12,
-                pricePerLiter: 0
-            },
-            stay: {
-                rentalCost: 0,
-                mode: 'total', // 'total' or 'perNight'
-                cost: 0
-            },
-            food: {
-                mode: 'total', // 'total' or 'perDayPerson'
-                cost: 0
-            },
+            trip: { name: '', travelers: 1, days: 0, origin: '', destination: '' },
+            fuel: { distance: 0, unit: 'kml', consumption: 12, pricePerLiter: 0, vehicleId: '' },
+            stay: { rentalCost: 0, mode: 'total', cost: 0 },
+            food: { mode: 'total', cost: 0 },
             tolls: 0,
-            extras: [] // Array of { id, name, amount }
+            extras: []
         };
 
-        // Reactive state
         let state = { ...defaultState };
         let stateListeners = [];
 
-        // Subscribe to state changes
-        function subscribe(listener) {
-            stateListeners.push(listener);
-            return () => {
-                stateListeners = stateListeners.filter(l => l !== listener);
-            };
-        }
+        function subscribe(listener) { stateListeners.push(listener); return () => { stateListeners = stateListeners.filter(l => l !== listener); }; }
+        function notify() { stateListeners.forEach(l => l(state)); }
 
-        // Notify all listeners
-        function notify() {
-            stateListeners.forEach(l => l(state));
-        }
-
-        // Deep merge for loading
         function deepMerge(target, source) {
             for (const key of Object.keys(source)) {
                 if (source[key] && typeof source[key] === 'object' && !Array.isArray(source[key])) {
                     target[key] = deepMerge(target[key] || {}, source[key]);
-                } else {
-                    target[key] = source[key];
-                }
+                } else { target[key] = source[key]; }
             }
             return target;
         }
 
-        // Load from localStorage
         function loadState() {
             try {
                 const stored = localStorage.getItem(STORAGE_KEY);
@@ -904,82 +665,52 @@
                     const parsed = JSON.parse(stored);
                     if (parsed.version === STORAGE_VERSION) {
                         state = deepMerge({ ...defaultState }, parsed);
+                    } else {
+                        // Migration from v1
+                        state = { ...defaultState, ...parsed };
+                        state.version = STORAGE_VERSION;
                     }
                 }
-            } catch (e) {
-                console.warn('Error loading state:', e);
-            }
+            } catch (e) { console.warn('Error loading state:', e); }
             notify();
         }
 
-        // Save to localStorage (debounced)
         let saveTimeout = null;
         function saveState() {
             clearTimeout(saveTimeout);
             saveTimeout = setTimeout(() => {
-                try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-                } catch (e) {
-                    console.warn('Error saving state:', e);
-                }
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { console.warn('Error saving state:', e); }
             }, 300);
         }
 
-        // Update state path
         function setState(path, value) {
             const keys = path.split('.');
             let obj = state;
-            for (let i = 0; i < keys.length - 1; i++) {
-                obj = obj[keys[i]];
-            }
+            for (let i = 0; i < keys.length - 1; i++) { obj = obj[keys[i]]; }
             obj[keys[keys.length - 1]] = value;
             saveState();
             notify();
         }
 
-        // ============================================
-        // CALCULATIONS (Pure Functions)
-        // ============================================
+        // ===== CALCULATIONS =====
         function calculateFuel(state) {
             const { distance, unit, consumption, pricePerLiter } = state.fuel;
             if (distance <= 0 || consumption <= 0) return { liters: 0, cost: 0 };
-            
-            let liters;
-            if (unit === 'kml') {
-                liters = distance / consumption;
-            } else {
-                liters = (distance * consumption) / 100;
-            }
-            const cost = liters * pricePerLiter;
-            return { liters, cost };
+            let liters = (unit === 'kml') ? distance / consumption : (distance * consumption) / 100;
+            return { liters, cost: liters * pricePerLiter };
         }
-
         function calculateStay(state) {
             const { rentalCost, mode, cost } = state.stay;
             const days = state.trip.days || 0;
-            let stayCost = 0;
-            if (mode === 'perNight' && days > 0) {
-                stayCost = cost * days;
-            } else {
-                stayCost = cost;
-            }
-            return rentalCost + stayCost;
+            return rentalCost + (mode === 'perNight' && days > 0 ? cost * days : cost);
         }
-
         function calculateFood(state) {
             const { mode, cost } = state.food;
             const days = state.trip.days || 0;
             const travelers = state.trip.travelers || 1;
-            if (mode === 'perDayPerson' && days > 0) {
-                return cost * days * travelers;
-            }
-            return cost;
+            return (mode === 'perDayPerson' && days > 0) ? cost * days * travelers : cost;
         }
-
-        function calculateExtras(state) {
-            return state.extras.reduce((sum, extra) => sum + (extra.amount || 0), 0);
-        }
-
+        function calculateExtras(state) { return state.extras.reduce((sum, e) => sum + (e.amount || 0), 0); }
         function calculateTotals(state) {
             const fuel = calculateFuel(state);
             const stayTotal = calculateStay(state);
@@ -989,115 +720,56 @@
             const otherTotal = tolls + foodTotal + extrasTotal;
             const grandTotal = fuel.cost + stayTotal + otherTotal;
             const travelers = state.trip.travelers || 1;
-            const perPerson = grandTotal / travelers;
-            
-            return {
-                fuel,
-                stayTotal,
-                foodTotal,
-                tolls,
-                extrasTotal,
-                otherTotal,
-                grandTotal,
-                perPerson,
-                travelers
-            };
+            return { fuel, stayTotal, foodTotal, tolls, extrasTotal, otherTotal, grandTotal, perPerson: grandTotal / travelers, travelers };
         }
 
-        // ============================================
-        // FORMATTING UTILITIES
-        // ============================================
+        // ===== FORMATTING =====
         function formatNumber(num, decimals = 0) {
             if (num === null || num === undefined || isNaN(num)) return '0';
-            const absNum = Math.abs(num);
-            const sign = num < 0 ? '-' : '';
-            
-            if (decimals > 0) {
-                const fixed = absNum.toFixed(decimals);
-                const parts = fixed.split('.');
-                parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-                return sign + parts.join(',');
-            } else {
-                return sign + Math.floor(absNum).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-            }
+            const absNum = Math.abs(num), sign = num < 0 ? '-' : '';
+            if (decimals > 0) { const fixed = absNum.toFixed(decimals); const parts = fixed.split('.'); parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return sign + parts.join(','); }
+            return sign + Math.floor(absNum).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
         }
+        const formatCurrency = n => '$' + formatNumber(n, 0);
+        const formatLiters = n => formatNumber(n, 2);
+        const parseInputValue = v => { const c = v.replace(/\./g, '').replace(',', '.'); const p = parseFloat(c); return isNaN(p) ? 0 : p; };
+        const formatInputValue = n => n === 0 ? '' : formatNumber(n, 0);
+        const formatInputValueDecimal = n => n === 0 ? '' : n.toString().replace('.', ',');
 
-        function formatCurrency(num) {
-            return '$' + formatNumber(num, 0);
-        }
-
-        function formatCurrencyDecimals(num) {
-            return '$' + formatNumber(num, 2);
-        }
-
-        function formatLiters(num) {
-            return formatNumber(num, 2);
-        }
-
-        function parseInputValue(value) {
-            // Remove dots (thousands separators) and replace comma with dot for decimals
-            const cleaned = value.replace(/\./g, '').replace(',', '.');
-            const parsed = parseFloat(cleaned);
-            return isNaN(parsed) ? 0 : parsed;
-        }
-
-        function formatInputValue(num) {
-            // Format for display in input (with thousands separators, no decimals for most)
-            if (num === 0) return '';
-            return formatNumber(num, 0);
-        }
-
-        function formatInputValueDecimal(num) {
-            // For consumption and fuel price (allow decimals)
-            if (num === 0) return '';
-            return num.toString().replace('.', ',');
-        }
-
-        // ============================================
-        // DOM ELEMENTS CACHE
-        // ============================================
+        // ===== DOM CACHE =====
         const elements = {};
-
         function cacheElements() {
-            // Trip config
             elements.tripName = document.getElementById('tripName');
             elements.travelers = document.getElementById('travelers');
             elements.days = document.getElementById('days');
-            
-            // Fuel
+            elements.vehicleModel = document.getElementById('vehicleModel');
             elements.distance = document.getElementById('distance');
+            elements.calcDistanceBtn = document.getElementById('calcDistanceBtn');
+            elements.openMapsBtn = document.getElementById('openMapsBtn');
             elements.doubleDistanceBtn = document.getElementById('doubleDistanceBtn');
+            elements.distanceCalcStatus = document.getElementById('distanceCalcStatus');
             elements.unitKmL = document.getElementById('unitKmL');
             elements.unitL100 = document.getElementById('unitL100');
             elements.consumption = document.getElementById('consumption');
             elements.consumptionUnitText = document.getElementById('consumptionUnitText');
-            elements.consumptionLabel = document.getElementById('consumptionLabel');
             elements.fuelType = document.getElementById('fuelType');
             elements.fuelPriceDate = document.getElementById('fuelPriceDate');
             elements.fuelPrice = document.getElementById('fuelPrice');
             elements.fuelLiters = document.getElementById('fuelLiters');
             elements.fuelCost = document.getElementById('fuelCost');
-            
-            // Stay
             elements.rentalCost = document.getElementById('rentalCost');
             elements.stayTotal = document.getElementById('stayTotal');
             elements.stayPerNight = document.getElementById('stayPerNight');
             elements.stayCost = document.getElementById('stayCost');
             elements.stayHelp = document.getElementById('stayHelp');
             elements.stayTotalCost = document.getElementById('stayTotalCost');
-            
-            // Food
             elements.tolls = document.getElementById('tolls');
             elements.foodTotal = document.getElementById('foodTotal');
             elements.foodPerDayPerson = document.getElementById('foodPerDayPerson');
             elements.foodCost = document.getElementById('foodCost');
             elements.foodHelp = document.getElementById('foodHelp');
-            
-            // Extras
             elements.addExtraBtn = document.getElementById('addExtraBtn');
             elements.extraExpensesList = document.getElementById('extraExpensesList');
-            
-            // Summary
             elements.grandTotal = document.getElementById('grandTotal');
             elements.perPersonCost = document.getElementById('perPersonCost');
             elements.summaryLiters = document.getElementById('summaryLiters');
@@ -1107,8 +779,6 @@
             elements.copySummaryBtn = document.getElementById('copySummaryBtn');
             elements.lastUpdated = document.getElementById('lastUpdated');
             elements.headerDateText = document.getElementById('headerDateText');
-            
-            // Mobile summary
             elements.mobileSummary = document.getElementById('mobileSummary');
             elements.toggleMobileSummary = document.getElementById('toggleMobileSummary');
             elements.mobileChevron = document.getElementById('mobileChevron');
@@ -1123,19 +793,27 @@
             elements.mobileOtherCost = document.getElementById('mobileOtherCost');
             elements.mobileCopyBtn = document.getElementById('mobileCopyBtn');
             elements.fabSummary = document.getElementById('fabSummary');
-            
-            // Reset
             elements.resetBtn = document.getElementById('resetBtn');
+            // Modal
+            elements.distanceModal = document.getElementById('distanceModal');
+            elements.closeModalBtn = document.getElementById('closeModalBtn');
+            elements.originInput = document.getElementById('originInput');
+            elements.destinationInput = document.getElementById('destinationInput');
+            elements.calcRouteBtn = document.getElementById('calcRouteBtn');
+            elements.swapRouteBtn = document.getElementById('swapRouteBtn');
+            elements.routeResult = document.getElementById('routeResult');
+            elements.routeSuggestions = document.getElementById('routeSuggestions');
         }
 
-        // ============================================
-        // RENDER FUNCTIONS
-        // ============================================
+        // ===== RENDER =====
         function renderAll() {
             const totals = calculateTotals(state);
             const fuel = totals.fuel;
-            
-            // Update inputs with formatted values (only if not focused)
+
+            updateInputIfNotFocused(elements.tripName, state.trip.name);
+            updateInputIfNotFocused(elements.travelers, state.trip.travelers);
+            updateInputIfNotFocused(elements.days, state.trip.days || '');
+            updateInputIfNotFocused(elements.vehicleModel, state.fuel.vehicleId || '');
             updateInputIfNotFocused(elements.distance, formatInputValue(state.fuel.distance));
             updateInputIfNotFocused(elements.consumption, formatInputValueDecimal(state.fuel.consumption));
             updateInputIfNotFocused(elements.fuelPrice, formatInputValueDecimal(state.fuel.pricePerLiter));
@@ -1143,28 +821,16 @@
             updateInputIfNotFocused(elements.stayCost, formatInputValue(state.stay.cost));
             updateInputIfNotFocused(elements.tolls, formatInputValue(state.tolls));
             updateInputIfNotFocused(elements.foodCost, formatInputValue(state.food.cost));
-            updateInputIfNotFocused(elements.tripName, state.trip.name);
-            updateInputIfNotFocused(elements.travelers, state.trip.travelers);
-            updateInputIfNotFocused(elements.days, state.trip.days || '');
-            
-            // Fuel results
+
             animateValue(elements.fuelLiters, formatLiters(fuel.liters));
             animateValue(elements.fuelCost, formatCurrency(fuel.cost));
-            
-            // Stay total
             animateValue(elements.stayTotalCost, formatCurrency(totals.stayTotal));
-            
-            // Summary
             animateValue(elements.grandTotal, formatCurrency(totals.grandTotal));
             animateValue(elements.perPersonCost, formatCurrency(totals.perPerson));
             animateValue(elements.summaryLiters, formatLiters(fuel.liters));
             animateValue(elements.summaryFuelLiters, formatLiters(fuel.liters));
             animateValue(elements.summaryFuelCost, formatCurrency(fuel.cost));
-            
-            // Breakdown bars
-            renderBreakdown(totals);
-            
-            // Mobile summary
+
             animateValue(elements.mobileGrandTotal, formatCurrency(totals.grandTotal));
             animateValue(elements.mobilePerPerson, formatCurrency(totals.perPerson));
             animateValue(elements.mobileFuelCost, formatCurrency(fuel.cost));
@@ -1172,538 +838,356 @@
             animateValue(elements.mobileStayCost, formatCurrency(totals.stayTotal));
             animateValue(elements.mobileFoodCost, formatCurrency(totals.foodTotal));
             animateValue(elements.mobileOtherCost, formatCurrency(totals.otherTotal));
-            
-            // Last updated
-            const nowStr = new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
-            elements.lastUpdated.textContent = 'Actualizado ' + nowStr;
-            
-            // Render extras
+
+            elements.lastUpdated.textContent = 'Actualizado ' + new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+
+            renderBreakdown(totals);
             renderExtras();
-            
-            // Update unit toggle UI
             updateUnitToggle();
-            
-            // Update stay/food mode toggles
             updateModeToggles();
+            updateVehicleSelector();
+            updateMapsButton();
         }
 
-        function updateInputIfNotFocused(el, value) {
-            if (el && document.activeElement !== el) {
-                el.value = value;
-            }
-        }
-
-        function animateValue(el, newValue) {
-            if (!el) return;
-            if (el.textContent !== newValue) {
-                el.style.animation = 'none';
-                el.offsetHeight; // trigger reflow
-                el.textContent = newValue;
-                el.style.animation = 'countUp 500ms ease-out forwards';
-            }
-        }
+        function updateInputIfNotFocused(el, value) { if (el && document.activeElement !== el) el.value = value; }
+        function animateValue(el, newValue) { if (!el) return; if (el.textContent !== newValue) { el.style.animation = 'none'; el.offsetHeight; el.textContent = newValue; el.style.animation = 'countUp 500ms ease-out forwards'; } }
 
         function renderBreakdown(totals) {
-            const categories = [
+            const cats = [
                 { key: 'fuel', label: 'Combustible', value: totals.fuel.cost, color: 'brand' },
                 { key: 'stay', label: 'Alojamiento/Alquiler', value: totals.stayTotal, color: 'accent' },
                 { key: 'food', label: 'Comida', value: totals.foodTotal, color: 'success' },
                 { key: 'other', label: 'Peajes y otros', value: totals.tolls + totals.extrasTotal, color: 'warning' }
             ].filter(c => c.value > 0);
-            
-            const maxValue = Math.max(...categories.map(c => c.value), 1);
-            
-            elements.breakdownBars.innerHTML = categories.map(cat => {
-                const percentage = (cat.value / totals.grandTotal) * 100;
-                const barWidth = (cat.value / maxValue) * 100;
-                const colorClasses = getColorClasses(cat.color);
-                
-                return `
-                    <div class="space-y-1.5">
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm font-medium text-white/90 flex items-center gap-1.5">
-                                <span class="w-2.5 h-2.5 rounded-full ${colorClasses.dot}"></span>
-                                ${cat.label}
-                            </span>
-                            <span class="text-sm font-semibold text-white font-mono tabular-nums">${formatCurrency(cat.value)}</span>
-                        </div>
-                        <div class="h-2 bg-white/20 rounded-full overflow-hidden">
-                            <div class="progress-fill h-full ${colorClasses.bar} rounded-full" style="--progress-width: ${barWidth}%; width: 0%"></div>
-                        </div>
-                        <div class="flex justify-between text-xs text-white/60">
-                            <span>${percentage.toFixed(1)}%</span>
-                            <span>${formatCurrency(cat.value)}</span>
-                        </div>
-                    </div>
-                `;
+            const maxV = Math.max(...cats.map(c => c.value), 1);
+            elements.breakdownBars.innerHTML = cats.map(cat => {
+                const pct = (cat.value / totals.grandTotal) * 100;
+                const bw = (cat.value / maxV) * 100;
+                const cc = getColorClasses(cat.color);
+                return `<div class="space-y-1.5"><div class="flex items-center justify-between"><span class="text-sm font-medium text-white/90 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full ${cc.dot}"></span>${cat.label}</span><span class="text-sm font-semibold text-white font-mono tabular-nums">${formatCurrency(cat.value)}</span></div><div class="h-2 bg-white/20 rounded-full overflow-hidden"><div class="progress-fill h-full ${cc.bar} rounded-full" style="--progress-width: ${bw}%; width: 0%"></div></div><div class="flex justify-between text-xs text-white/60"><span>${pct.toFixed(1)}%</span><span>${formatCurrency(cat.value)}</span></div></div>`;
             }).join('');
         }
-
-        function getColorClasses(color) {
-            const themes = {
-                brand: { dot: 'bg-white', bar: 'bg-white' },
-                accent: { dot: 'bg-accent-500', bar: 'bg-accent-500' },
-                success: { dot: 'bg-success-500', bar: 'bg-success-500' },
-                warning: { dot: 'bg-warning-500', bar: 'bg-warning-500' },
-                danger: { dot: 'bg-danger-500', bar: 'bg-danger-500' }
-            };
-            return themes[color] || themes.brand;
-        }
+        function getColorClasses(c) { const t = { brand: { dot: 'bg-white', bar: 'bg-white' }, accent: { dot: 'bg-accent-500', bar: 'bg-accent-500' }, success: { dot: 'bg-success-500', bar: 'bg-success-500' }, warning: { dot: 'bg-warning-500', bar: 'bg-warning-500' } }; return t[c] || t.brand; }
 
         function renderExtras() {
-            elements.extraExpensesList.innerHTML = state.extras.map((extra, index) => `
-                <div class="flex items-center gap-3 bg-surface-50 rounded-2xl p-3 border border-slate-100 animate-slide-up" style="animation-delay: ${index * 40}ms" data-extra-id="${extra.id}">
-                    <i data-lucide="tag" class="w-5 h-5 text-surface-400 flex-shrink-0" aria-hidden="true"></i>
-                    <input 
-                        type="text" 
-                        value="${extra.name}" 
-                        placeholder="Nombre"
-                        class="flex-1 px-3 py-2 text-sm bg-transparent border-0 focus:ring-0 text-surface-900 placeholder:text-surface-400"
-                        data-extra-field="name"
-                        data-extra-id="${extra.id}"
-                        aria-label="Nombre del gasto"
-                    >
-                    <input 
-                        type="text" 
-                        value="${formatInputValue(extra.amount)}" 
-                        placeholder="$0"
-                        class="w-28 px-3 py-2 text-sm text-right bg-transparent border-0 focus:ring-0 text-surface-900 placeholder:text-surface-400 font-mono tabular-nums"
-                        data-extra-field="amount"
-                        data-extra-id="${extra.id}"
-                        aria-label="Monto del gasto"
-                    >
-                    <button 
-                        type="button"
-                        class="p-2 rounded-xl text-surface-400 hover:text-danger-500 hover:bg-danger-50 dark:hover:bg-danger-50/10 transition-colors focus-ring"
-                        data-extra-delete="${extra.id}"
-                        aria-label="Eliminar gasto"
-                    >
-                        <i data-lucide="trash-2" class="w-5 h-5" aria-hidden="true"></i>
-                    </button>
-                </div>
-            `).join('');
-            
-            // Re-initialize icons for new elements
+            elements.extraExpensesList.innerHTML = state.extras.map((ex, i) => `<div class="flex items-center gap-3 bg-surface-50 rounded-2xl p-3 border border-slate-100 animate-slide-up" style="animation-delay: ${i*40}ms" data-extra-id="${ex.id}"><i data-lucide="tag" class="w-5 h-5 text-surface-400 flex-shrink-0" aria-hidden="true"></i><input type="text" value="${ex.name}" placeholder="Nombre" class="flex-1 px-3 py-2 text-sm bg-transparent border-0 focus:ring-0 text-surface-900 placeholder:text-surface-400" data-extra-field="name" data-extra-id="${ex.id}" aria-label="Nombre del gasto"><input type="text" value="${formatInputValue(ex.amount)}" placeholder="$0" class="w-28 px-3 py-2 text-sm text-right bg-transparent border-0 focus:ring-0 text-surface-900 placeholder:text-surface-400 font-mono tabular-nums" data-extra-field="amount" data-extra-id="${ex.id}" aria-label="Monto del gasto"><button type="button" class="p-2 rounded-xl text-surface-400 hover:text-danger-500 hover:bg-danger-50 dark:hover:bg-danger-50/10 transition-colors focus-ring" data-extra-delete="${ex.id}" aria-label="Eliminar gasto"><i data-lucide="trash-2" class="w-5 h-5" aria-hidden="true"></i></button></div>`).join('');
             lucide.createIcons({ nodes: elements.extraExpensesList.querySelectorAll('[data-lucide]') });
         }
 
         function updateUnitToggle() {
-            const isKmL = state.fuel.unit === 'kml';
-            elements.unitKmL.classList.toggle('active', isKmL);
-            elements.unitKmL.setAttribute('aria-checked', isKmL);
-            elements.unitL100.classList.toggle('active', !isKmL);
-            elements.unitL100.setAttribute('aria-checked', !isKmL);
-            
-            elements.consumptionUnitText.textContent = isKmL ? 'km por litro' : 'L/100 km';
-            elements.consumption.placeholder = isKmL ? '12' : '8.3';
+            const kml = state.fuel.unit === 'kml';
+            elements.unitKmL.classList.toggle('active', kml); elements.unitKmL.setAttribute('aria-checked', kml);
+            elements.unitL100.classList.toggle('active', !kml); elements.unitL100.setAttribute('aria-checked', !kml);
+            elements.consumptionUnitText.textContent = kml ? 'km por litro' : 'L/100 km';
+            elements.consumption.placeholder = kml ? '12' : '8.3';
         }
-
         function updateModeToggles() {
-            // Stay mode
-            const stayIsTotal = state.stay.mode === 'total';
-            elements.stayTotal.classList.toggle('active', stayIsTotal);
-            elements.stayTotal.setAttribute('aria-checked', stayIsTotal);
-            elements.stayPerNight.classList.toggle('active', !stayIsTotal);
-            elements.stayPerNight.setAttribute('aria-checked', !stayIsTotal);
-            
-            elements.stayHelp.textContent = stayIsTotal 
-                ? 'Monto total del alojamiento' 
-                : 'Se multiplica por días de viaje';
-            elements.stayCost.placeholder = stayIsTotal ? '0' : '0';
-            
-            // Food mode
-            const foodIsTotal = state.food.mode === 'total';
-            elements.foodTotal.classList.toggle('active', foodIsTotal);
-            elements.foodTotal.setAttribute('aria-checked', foodIsTotal);
-            elements.foodPerDayPerson.classList.toggle('active', !foodIsTotal);
-            elements.foodPerDayPerson.setAttribute('aria-checked', !foodIsTotal);
-            
-            elements.foodHelp.textContent = foodIsTotal 
-                ? 'Monto total de comida' 
-                : 'Se multiplica por días × viajeros';
+            const st = state.stay.mode === 'total';
+            elements.stayTotal.classList.toggle('active', st); elements.stayTotal.setAttribute('aria-checked', st);
+            elements.stayPerNight.classList.toggle('active', !st); elements.stayPerNight.setAttribute('aria-checked', !st);
+            elements.stayHelp.textContent = st ? 'Monto total del alojamiento' : 'Se multiplica por días de viaje';
+            const ft = state.food.mode === 'total';
+            elements.foodTotal.classList.toggle('active', ft); elements.foodTotal.setAttribute('aria-checked', ft);
+            elements.foodPerDayPerson.classList.toggle('active', !ft); elements.foodPerDayPerson.setAttribute('aria-checked', !ft);
+            elements.foodHelp.textContent = ft ? 'Monto total de comida' : 'Se multiplica por días × viajeros';
         }
 
-        // ============================================
-        // EVENT HANDLERS
-        // ============================================
+        function updateVehicleSelector() {
+            const currentId = state.fuel.vehicleId;
+            elements.vehicleModel.innerHTML = '<option value="">-- Seleccionar modelo / ingresar manual --</option>';
+            VEHICLES.forEach(v => {
+                const opt = document.createElement('option');
+                opt.value = v.id;
+                opt.textContent = `${v.name} (≈ ${v.consumption} km/L, ${v.fuel === 'diesel' ? 'Diésel' : 'Nafta'})`;
+                opt.dataset.consumption = v.consumption;
+                opt.dataset.fuel = v.fuel;
+                if (v.id === currentId) opt.selected = true;
+                elements.vehicleModel.appendChild(opt);
+            });
+        }
+
+        function updateMapsButton() {
+            const hasDistance = state.fuel.distance > 0;
+            const hasOriginDest = state.trip.origin && state.trip.destination;
+            if (elements.openMapsBtn) elements.openMapsBtn.style.display = (hasDistance || hasOriginDest) ? 'inline-flex' : 'none';
+        }
+
+        // ===== EVENTS =====
         function bindEvents() {
-            // Trip config
-            elements.tripName.addEventListener('input', (e) => setState('trip.name', e.target.value));
-            elements.travelers.addEventListener('input', (e) => {
-                const val = Math.max(1, Math.min(20, parseInt(e.target.value) || 1));
-                setState('trip.travelers', val);
-            });
-            elements.days.addEventListener('input', (e) => {
-                const val = Math.max(0, Math.min(365, parseInt(e.target.value) || 0));
-                setState('trip.days', val);
-            });
+            // Trip
+            elements.tripName.addEventListener('input', e => setState('trip.name', e.target.value));
+            elements.travelers.addEventListener('input', e => setState('trip.travelers', Math.max(1, Math.min(20, parseInt(e.target.value) || 1))));
+            elements.days.addEventListener('input', e => setState('trip.days', Math.max(0, Math.min(365, parseInt(e.target.value) || 0))));
 
-            // Fuel
-            elements.distance.addEventListener('input', (e) => {
-                const val = parseInputValue(e.target.value);
-                setState('fuel.distance', val);
-            });
-            
-            elements.doubleDistanceBtn.addEventListener('click', () => {
-                const current = state.fuel.distance;
-                const newVal = current > 0 ? current * 2 : 0;
-                setState('fuel.distance', newVal);
-                elements.distance.value = formatInputValue(newVal);
-                showToast('Distancia duplicada (ida y vuelta)', 'success');
-            });
-
-            elements.unitKmL.addEventListener('click', () => setState('fuel.unit', 'kml'));
-            elements.unitL100.addEventListener('click', () => setState('fuel.unit', 'l100'));
-
-            elements.consumption.addEventListener('input', (e) => {
-                const val = parseFloat(e.target.value.replace(',', '.')) || 0;
-                setState('fuel.consumption', Math.max(0.1, val));
-            });
-
-            elements.fuelType.addEventListener('change', (e) => {
-                const selectedOption = e.target.options[e.target.selectedIndex];
-                const price = selectedOption.dataset.price;
-                if (price) {
-                    const val = parseFloat(price);
-                    setState('fuel.pricePerLiter', val);
-                    showToast(`Precio cargado: ${selectedOption.textContent.split(' - ')[0]}`, 'info');
+            // Vehicle selector
+            elements.vehicleModel.addEventListener('change', e => {
+                const opt = e.target.options[e.target.selectedIndex];
+                const cons = opt.dataset.consumption;
+                const fuel = opt.dataset.fuel;
+                if (cons) {
+                    setState('fuel.consumption', parseFloat(cons));
+                    setState('fuel.vehicleId', e.target.value);
+                    showToast(`Consumo autocompletado: ${cons} km/L`, 'success');
+                    // Auto-select fuel type if diesel
+                    if (fuel === 'diesel' && elements.fuelType) {
+                        const dieselOpt = Array.from(elements.fuelType.options).find(o => o.value.includes('gasoil') || o.value.includes('diesel'));
+                        if (dieselOpt) { dieselOpt.selected = true; elements.fuelType.dispatchEvent(new Event('change')); }
+                    }
+                } else {
+                    setState('fuel.vehicleId', '');
                 }
             });
 
-            elements.fuelPrice.addEventListener('input', (e) => {
-                const val = parseFloat(e.target.value.replace(',', '.')) || 0;
-                setState('fuel.pricePerLiter', Math.max(0, val));
+            // Distance
+            elements.distance.addEventListener('input', e => setState('fuel.distance', parseInputValue(e.target.value)));
+            elements.doubleDistanceBtn.addEventListener('click', () => {
+                const nv = state.fuel.distance > 0 ? state.fuel.distance * 2 : 0;
+                setState('fuel.distance', nv);
+                elements.distance.value = formatInputValue(nv);
+                showToast('Distancia duplicada (ida y vuelta)', 'success');
             });
+
+            // Distance modal
+            elements.calcDistanceBtn.addEventListener('click', openDistanceModal);
+            elements.openMapsBtn.addEventListener('click', openGoogleMaps);
+            elements.closeModalBtn.addEventListener('click', closeDistanceModal);
+            elements.swapRouteBtn.addEventListener('click', swapOriginDestination);
+            elements.calcRouteBtn.addEventListener('click', calculateRoute);
+            elements.distanceModal.addEventListener('click', e => { if (e.target === elements.distanceModal) closeDistanceModal(); });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape' && !elements.distanceModal.classList.contains('hidden')) closeDistanceModal(); });
+
+            // Units
+            elements.unitKmL.addEventListener('click', () => setState('fuel.unit', 'kml'));
+            elements.unitL100.addEventListener('click', () => setState('fuel.unit', 'l100'));
+
+            // Consumption
+            elements.consumption.addEventListener('input', e => setState('fuel.consumption', Math.max(0.1, parseFloat(e.target.value.replace(',', '.')) || 0)));
+
+            // Fuel type
+            elements.fuelType.addEventListener('change', e => {
+                const opt = e.target.options[e.target.selectedIndex];
+                const price = opt.dataset.price;
+                if (price) { setState('fuel.pricePerLiter', parseFloat(price)); showToast(`Precio cargado: ${opt.textContent.split(' - ')[0]}`, 'info'); }
+            });
+            elements.fuelPrice.addEventListener('input', e => setState('fuel.pricePerLiter', Math.max(0, parseFloat(e.target.value.replace(',', '.')) || 0)));
 
             // Stay
-            elements.rentalCost.addEventListener('input', (e) => {
-                const val = parseInputValue(e.target.value);
-                setState('stay.rentalCost', val);
-            });
-
+            elements.rentalCost.addEventListener('input', e => setState('stay.rentalCost', parseInputValue(e.target.value)));
             elements.stayTotal.addEventListener('click', () => setState('stay.mode', 'total'));
             elements.stayPerNight.addEventListener('click', () => setState('stay.mode', 'perNight'));
-
-            elements.stayCost.addEventListener('input', (e) => {
-                const val = parseInputValue(e.target.value);
-                setState('stay.cost', val);
-            });
+            elements.stayCost.addEventListener('input', e => setState('stay.cost', parseInputValue(e.target.value)));
 
             // Food
-            elements.tolls.addEventListener('input', (e) => {
-                const val = parseInputValue(e.target.value);
-                setState('tolls', val);
-            });
-
+            elements.tolls.addEventListener('input', e => setState('tolls', parseInputValue(e.target.value)));
             elements.foodTotal.addEventListener('click', () => setState('food.mode', 'total'));
             elements.foodPerDayPerson.addEventListener('click', () => setState('food.mode', 'perDayPerson'));
-
-            elements.foodCost.addEventListener('input', (e) => {
-                const val = parseInputValue(e.target.value);
-                setState('food.cost', val);
-            });
+            elements.foodCost.addEventListener('input', e => setState('food.cost', parseInputValue(e.target.value)));
 
             // Extras
             elements.addExtraBtn.addEventListener('click', addExtraExpense);
             elements.extraExpensesList.addEventListener('input', handleExtraInput);
             elements.extraExpensesList.addEventListener('click', handleExtraClick);
 
-            // Summary actions
+            // Summary
             elements.copySummaryBtn.addEventListener('click', copySummary);
             elements.mobileCopyBtn.addEventListener('click', copySummary);
-            
-            // Mobile summary toggle
+
+            // Mobile
             elements.toggleMobileSummary.addEventListener('click', toggleMobileSummary);
-            elements.fabSummary.addEventListener('click', () => {
-                elements.mobileSummary.style.transform = 'translateY(0)';
-                elements.fabSummary.style.display = 'none';
-            });
+            elements.fabSummary.addEventListener('click', () => { elements.mobileSummary.style.transform = 'translateY(0)'; elements.fabSummary.style.display = 'none'; });
 
             // Reset
             elements.resetBtn.addEventListener('click', confirmReset);
-
-            // Close mobile summary on backdrop click
-            elements.mobileSummary.addEventListener('click', (e) => {
-                if (e.target === elements.mobileSummary) {
-                    closeMobileSummary();
-                }
-            });
+            elements.mobileSummary.addEventListener('click', e => { if (e.target === elements.mobileSummary) closeMobileSummary(); });
         }
 
         function handleExtraInput(e) {
-            const target = e.target;
-            const id = target.dataset.extraId;
-            const field = target.dataset.extraField;
-            
-            if (!id || !field) return;
-            
-            const extra = state.extras.find(ex => ex.id === id);
-            if (!extra) return;
-            
-            if (field === 'name') {
-                extra.name = target.value;
-            } else if (field === 'amount') {
-                extra.amount = parseInputValue(target.value);
-            }
-            saveState();
-            notify();
+            const t = e.target, id = t.dataset.extraId, f = t.dataset.extraField;
+            if (!id || !f) return;
+            const ex = state.extras.find(x => x.id === id);
+            if (!ex) return;
+            ex[f === 'name' ? 'name' : 'amount'] = f === 'name' ? t.value : parseInputValue(t.value);
+            saveState(); notify();
         }
-
         function handleExtraClick(e) {
-            const deleteBtn = e.target.closest('[data-extra-delete]');
-            if (deleteBtn) {
-                const id = deleteBtn.dataset.extraDelete;
-                removeExtraExpense(id);
-            }
+            const btn = e.target.closest('[data-extra-delete]');
+            if (btn) removeExtraExpense(btn.dataset.extraDelete);
         }
-
         function addExtraExpense() {
-            const newExtra = {
-                id: Date.now().toString(36) + Math.random().toString(36).substr(2),
-                name: '',
-                amount: 0
-            };
-            state.extras.push(newExtra);
-            saveState();
-            notify();
-            
-            // Focus the new name input
-            setTimeout(() => {
-                const newInput = elements.extraExpensesList.querySelector(`[data-extra-id="${newExtra.id}"][data-extra-field="name"]`);
-                if (newInput) newInput.focus();
-            }, 50);
+            const ne = { id: Date.now().toString(36) + Math.random().toString(36).substr(2), name: '', amount: 0 };
+            state.extras.push(ne); saveState(); notify();
+            setTimeout(() => { const inp = elements.extraExpensesList.querySelector(`[data-extra-id="${ne.id}"][data-extra-field="name"]`); if (inp) inp.focus(); }, 50);
         }
-
-        function removeExtraExpense(id) {
-            state.extras = state.extras.filter(ex => ex.id !== id);
-            saveState();
-            notify();
-            showToast('Gasto eliminado', 'info');
-        }
+        function removeExtraExpense(id) { state.extras = state.extras.filter(x => x.id !== id); saveState(); notify(); showToast('Gasto eliminado', 'info'); }
 
         function toggleMobileSummary() {
-            const isExpanded = elements.mobileExpanded.classList.toggle('hidden');
-            elements.mobileCollapsed.classList.toggle('hidden', !isExpanded);
-            elements.toggleMobileSummary.setAttribute('aria-expanded', !isExpanded);
-            elements.mobileChevron.style.transform = isExpanded ? 'rotate(180deg)' : 'rotate(0deg)';
+            const exp = elements.mobileExpanded.classList.toggle('hidden');
+            elements.mobileCollapsed.classList.toggle('hidden', !exp);
+            elements.toggleMobileSummary.setAttribute('aria-expanded', !exp);
+            elements.mobileChevron.style.transform = exp ? 'rotate(180deg)' : 'rotate(0deg)';
         }
+        function closeMobileSummary() { elements.mobileSummary.style.transform = 'translateY(calc(100% - 88px))'; elements.fabSummary.style.display = 'flex'; }
 
-        function closeMobileSummary() {
-            elements.mobileSummary.style.transform = 'translateY(calc(100% - 88px))';
-            elements.fabSummary.style.display = 'flex';
-        }
+        function confirmReset() { if (confirm('¿Estás seguro? Se perderán todos los datos ingresados.')) resetAll(); }
+        function resetAll() { localStorage.removeItem(STORAGE_KEY); state = { ...defaultState }; notify(); showToast('Cálculo reiniciado', 'success'); }
 
-        function confirmReset() {
-            if (confirm('¿Estás seguro? Se perderán todos los datos ingresados.')) {
-                resetAll();
-            }
-        }
-
-        function resetAll() {
-            localStorage.removeItem(STORAGE_KEY);
-            state = { ...defaultState };
-            notify();
-            showToast('Cálculo reiniciado', 'success');
-        }
-
-        // ============================================
-        // COPY SUMMARY TO CLIPBOARD
-        // ============================================
+        // ===== COPY SUMMARY =====
         function copySummary() {
-            const totals = calculateTotals(state);
-            const fuel = totals.fuel;
-            
-            const tripName = state.trip.name ? ` - ${state.trip.name}` : '';
-            const dateStr = new Date().toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' });
-            
-            let text = `📍 *Resumen de Viaje${tripName}*\n`;
-            text += `📅 ${dateStr}\n\n`;
-            text += `⛽ *Combustible*\n`;
-            text += `   • ${formatLiters(fuel.liters)} litros\n`;
-            text += `   • ${formatCurrency(fuel.cost)}\n\n`;
-            
-            if (totals.stayTotal > 0) {
-                text += `🏠 *Alojamiento / Alquiler*\n`;
-                text += `   • ${formatCurrency(totals.stayTotal)}\n\n`;
-            }
-            
-            if (totals.foodTotal > 0) {
-                text += `🍽️ *Comida*\n`;
-                text += `   • ${formatCurrency(totals.foodTotal)}\n\n`;
-            }
-            
-            if (totals.tolls > 0 || totals.extrasTotal > 0) {
-                text += `💳 *Otros gastos*\n`;
-                if (totals.tolls > 0) text += `   • Peajes: ${formatCurrency(totals.tolls)}\n`;
-                if (totals.extrasTotal > 0) text += `   • Extras: ${formatCurrency(totals.extrasTotal)}\n`;
-                text += '\n';
-            }
-            
-            text += `━━━━━━━━━━━━━━━\n`;
-            text += `💰 *Total: ${formatCurrency(totals.grandTotal)}*\n`;
-            text += `👥 *Por persona (${totals.travelers}): ${formatCurrency(totals.perPerson)}*\n\n`;
-            text += `_Calculado con RindeViaje_`;
-            
-            navigator.clipboard.writeText(text).then(() => {
-                showToast('¡Resumen copiado al portapapeles!', 'success');
-            }).catch(() => {
-                // Fallback for older browsers
-                const textarea = document.createElement('textarea');
-                textarea.value = text;
-                document.body.appendChild(textarea);
-                textarea.select();
-                document.execCommand('copy');
-                document.body.removeChild(textarea);
-                showToast('¡Resumen copiado!', 'success');
-            });
+            const t = calculateTotals(state), f = t.fuel, tn = state.trip.name ? ` - ${state.trip.name}` : '', ds = new Date().toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+            let txt = `📍 *Resumen de Viaje${tn}*\n📅 ${ds}\n\n⛽ *Combustible*\n   • ${formatLiters(f.liters)} litros\n   • ${formatCurrency(f.cost)}\n\n`;
+            if (t.stayTotal > 0) txt += `🏠 *Alojamiento / Alquiler*\n   • ${formatCurrency(t.stayTotal)}\n\n`;
+            if (t.foodTotal > 0) txt += `🍽️ *Comida*\n   • ${formatCurrency(t.foodTotal)}\n\n`;
+            if (t.tolls > 0 || t.extrasTotal > 0) { txt += `💳 *Otros gastos*\n`; if (t.tolls > 0) txt += `   • Peajes: ${formatCurrency(t.tolls)}\n`; if (t.extrasTotal > 0) txt += `   • Extras: ${formatCurrency(t.extrasTotal)}\n`; txt += '\n'; }
+            txt += `━━━━━━━━━━━━━━━\n💰 *Total: ${formatCurrency(t.grandTotal)}*\n👥 *Por persona (${t.travelers}): ${formatCurrency(t.perPerson)}*\n\n_Calculado con RindeViaje_`;
+            navigator.clipboard.writeText(txt).then(() => showToast('¡Resumen copiado al portapapeles!', 'success')).catch(() => { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); showToast('¡Resumen copiado!', 'success'); });
         }
 
-        // ============================================
-        // TOAST NOTIFICATIONS
-        // ============================================
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toastContainer');
-            const toast = document.createElement('div');
-            
-            const styles = {
-                success: 'bg-success-600',
-                error: 'bg-danger-600',
-                info: 'bg-brand-600',
-                warning: 'bg-warning-600'
-            };
-            
-            const icons = {
-                success: 'check-circle-2',
-                error: 'alert-circle',
-                info: 'info',
-                warning: 'alert-triangle'
-            };
-            
-            toast.className = `${styles[type]} text-white px-4 py-3 rounded-2xl shadow-lg flex items-center gap-3 min-w-[280px] max-w-[90vw] toast-enter`;
-            toast.innerHTML = `
-                <i data-lucide="${icons[type]}" class="w-5 h-5 flex-shrink-0" aria-hidden="true"></i>
-                <span class="text-sm font-medium">${message}</span>
-            `;
-            
-            container.appendChild(toast);
-            lucide.createIcons({ nodes: [toast] });
-            
-            setTimeout(() => {
-                toast.classList.remove('toast-enter');
-                toast.classList.add('toast-exit');
-                setTimeout(() => toast.remove(), 200);
-            }, 3000);
+        // ===== TOAST =====
+        function showToast(msg, type = 'info') {
+            const c = document.getElementById('toastContainer'), t = document.createElement('div');
+            const s = { success: 'bg-success-600', error: 'bg-danger-600', info: 'bg-brand-600', warning: 'bg-warning-600' };
+            const ic = { success: 'check-circle-2', error: 'alert-circle', info: 'info', warning: 'alert-triangle' };
+            t.className = `${s[type]} text-white px-4 py-3 rounded-2xl shadow-lg flex items-center gap-3 min-w-[280px] max-w-[90vw] toast-enter`;
+            t.innerHTML = `<i data-lucide="${ic[type]}" class="w-5 h-5 flex-shrink-0" aria-hidden="true"></i><span class="text-sm font-medium">${msg}</span>`;
+            c.appendChild(t); lucide.createIcons({ nodes: [t] });
+            setTimeout(() => { t.classList.remove('toast-enter'); t.classList.add('toast-exit'); setTimeout(() => t.remove(), 200); }, 3000);
         }
 
-        // ============================================
-        // FUEL PRICES REFERENCE
-        // ============================================
+        // ===== DISTANCE CALCULATION (OSRM - OpenStreetMap, FREE) =====
+        function openDistanceModal() {
+            elements.originInput.value = state.trip.origin || '';
+            elements.destinationInput.value = state.trip.destination || '';
+            elements.routeResult.textContent = '';
+            elements.routeSuggestions.classList.add('hidden');
+            elements.distanceModal.classList.remove('hidden');
+            elements.distanceModal.classList.add('flex');
+            setTimeout(() => elements.originInput.focus(), 100);
+        }
+        function closeDistanceModal() { elements.distanceModal.classList.add('hidden'); elements.distanceModal.classList.remove('flex'); }
+
+        function swapOriginDestination() {
+            const o = elements.originInput.value, d = elements.destinationInput.value;
+            elements.originInput.value = d; elements.destinationInput.value = o;
+        }
+
+        async function calculateRoute() {
+            const origin = elements.originInput.value.trim();
+            const dest = elements.destinationInput.value.trim();
+            if (!origin || !dest) { showToast('Completá origen y destino', 'warning'); return; }
+
+            elements.calcRouteBtn.disabled = true;
+            elements.calcRouteBtn.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>Calculando...</span>';
+            elements.routeResult.textContent = '';
+
+            try {
+                // Geocode origin
+                const [oCoords, dCoords] = await Promise.all([geocode(origin), geocode(dest)]);
+                if (!oCoords || !dCoords) throw new Error('No se pudo geocodificar una de las ubicaciones');
+
+                // Get route from OSRM
+                const route = await fetchOSRM(oCoords, dCoords);
+                if (!route) throw new Error('No se encontró ruta');
+
+                const distKm = Math.round(route.distance / 1000);
+                const durationMin = Math.round(route.duration / 60);
+
+                state.trip.origin = origin;
+                state.trip.destination = dest;
+                setState('fuel.distance', distKm);
+                elements.distance.value = formatInputValue(distKm);
+
+                elements.routeResult.innerHTML = `<span class="text-success-600 font-medium">✓ ${distKm} km • ~${durationMin} min</span>`;
+                showToast(`Distancia calculada: ${distKm} km`, 'success');
+                closeDistanceModal();
+            } catch (err) {
+                console.error('Route calc error:', err);
+                elements.routeResult.innerHTML = `<span class="text-danger-600">Error: ${err.message}</span>`;
+                showToast('No se pudo calcular la ruta', 'error');
+            } finally {
+                elements.calcRouteBtn.disabled = false;
+                elements.calcRouteBtn.innerHTML = '<i data-lucide="navigation" class="w-5 h-5" aria-hidden="true"></i><span>Calcular ruta</span>';
+                lucide.createIcons({ nodes: [elements.calcRouteBtn] });
+            }
+        }
+
+        async function geocode(query) {
+            // Nominatim (OpenStreetMap) - FREE, no API key, rate limit 1 req/sec
+            const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query + ', Argentina')}&limit=1&countrycodes=ar`;
+            const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+            const data = await res.json();
+            if (data.length > 0) return [parseFloat(data[0].lon), parseFloat(data[0].lat)];
+            return null;
+        }
+
+        async function fetchOSRM(origin, dest) {
+            // OSRM - FREE, no API key
+            const url = `https://router.project-osrm.org/route/v1/driving/${origin[0]},${origin[1]};${dest[0]},${dest[1]}?overview=false&annotations=distance,duration`;
+            const res = await fetch(url);
+            const data = await res.json();
+            if (data.code === 'Ok' && data.routes.length > 0) return data.routes[0];
+            return null;
+        }
+
+        function openGoogleMaps() {
+            const o = state.trip.origin || elements.originInput.value || '';
+            const d = state.trip.destination || elements.destinationInput.value || '';
+            if (!o || !d) { showToast('Primero calculá una ruta o ingresá origen/destino', 'warning'); return; }
+            const url = `https://www.google.com/maps/dir/${encodeURIComponent(o)}/${encodeURIComponent(d)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        // ===== FUEL PRICES =====
         async function loadFuelPrices() {
             try {
-                const response = await fetch('./precios.json');
+                // Use absolute URL for GitHub Pages compatibility
+                const base = window.location.origin + window.location.pathname.replace('index.html', '');
+                const response = await fetch(base + 'precios.json');
                 if (!response.ok) throw new Error(`HTTP ${response.status}`);
                 const data = await response.json();
-                
-                // Populate the selector
+
                 if (elements.fuelType && data.combustibles) {
-                    // Clear existing options except the first one
                     elements.fuelType.innerHTML = '<option value="">-- Seleccionar tipo --</option>';
-                    
-                    data.combustibles.forEach(combustible => {
-                        const option = document.createElement('option');
-                        option.value = combustible.id;
-                        option.textContent = `${combustible.nombre} - $${formatNumber(combustible.precio, 2)}`;
-                        option.dataset.price = combustible.precio;
-                        elements.fuelType.appendChild(option);
+                    data.combustibles.forEach(c => {
+                        const opt = document.createElement('option');
+                        opt.value = c.id;
+                        opt.textContent = `${c.nombre} - $${formatNumber(c.precio, 2)}`;
+                        opt.dataset.price = c.precio;
+                        elements.fuelType.appendChild(opt);
                     });
-                    
-                    // Show the reference date in fuel module
                     if (elements.fuelPriceDate && data.ultima_actualizacion) {
                         elements.fuelPriceDate.textContent = `Precios de referencia: ${data.ultima_actualizacion} (${data.fuente || 'Fuente no especificada'})`;
                         elements.fuelPriceDate.classList.remove('hidden');
                     }
-                    
-                    // Show the reference date in header badge
                     if (elements.headerDateText && data.ultima_actualizacion) {
-                        const fecha = new Date(data.ultima_actualizacion + 'T00:00:00');
-                        const formatted = fecha.toLocaleDateString('es-AR', { day: '2-digit', month: 'short', year: 'numeric' });
-                        elements.headerDateText.textContent = `Precios: ${formatted}`;
+                        const f = new Date(data.ultima_actualizacion + 'T00:00:00');
+                        elements.headerDateText.textContent = `Precios: ${f.toLocaleDateString('es-AR', { day: '2-digit', month: 'short', year: 'numeric' })}`;
                     }
                 }
-            } catch (error) {
-                // Silently fail - the calculator works with manual input
-                console.debug('No se pudieron cargar precios de referencia:', error.message);
-                if (elements.fuelType) {
-                    elements.fuelType.innerHTML = '<option value="">-- Precios no disponibles (modo manual) --</option>';
-                    elements.fuelType.disabled = true;
-                }
-                if (elements.fuelPriceDate) {
-                    elements.fuelPriceDate.textContent = 'Ingresa el precio manualmente según tu estación de servicio';
-                    elements.fuelPriceDate.classList.remove('hidden');
-                }
-                if (elements.headerDateText) {
-                    elements.headerDateText.textContent = 'Modo manual';
-                }
+            } catch (err) {
+                console.debug('Precios no cargados:', err.message);
+                if (elements.fuelType) { elements.fuelType.innerHTML = '<option value="">-- Precios no disponibles (modo manual) --</option>'; elements.fuelType.disabled = true; }
+                if (elements.fuelPriceDate) { elements.fuelPriceDate.textContent = 'Ingresa el precio manualmente según tu estación'; elements.fuelPriceDate.classList.remove('hidden'); }
+                if (elements.headerDateText) elements.headerDateText.textContent = 'Modo manual';
             }
         }
 
-        // ============================================
-        // INITIALIZATION
-        // ============================================
+        // ===== INIT =====
         function init() {
             cacheElements();
             loadState();
             bindEvents();
             subscribe(renderAll);
-            loadFuelPrices(); // Load reference prices
+            loadFuelPrices();
             renderAll();
-            
-            // Handle page visibility for saving
-            document.addEventListener('visibilitychange', () => {
-                if (document.visibilityState === 'hidden') {
-                    clearTimeout(saveTimeout);
-                    try {
-                        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-                    } catch (e) {}
-                }
-            });
-            
-            // Handle beforeunload
-            window.addEventListener('beforeunload', () => {
-                clearTimeout(saveTimeout);
-                try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-                } catch (e) {}
-            });
-            
-            // Keyboard shortcuts
-            document.addEventListener('keydown', (e) => {
-                // Ctrl/Cmd + Enter to copy
-                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
-                    e.preventDefault();
-                    copySummary();
-                }
-                // Escape to close mobile summary
-                if (e.key === 'Escape' && !elements.mobileExpanded.classList.contains('hidden')) {
-                    closeMobileSummary();
-                }
-            });
-            
-            // Announce ready for screen readers
-            const announcement = document.createElement('div');
-            announcement.setAttribute('role', 'status');
-            announcement.setAttribute('aria-live', 'polite');
-            announcement.className = 'sr-only';
-            announcement.textContent = 'RindeViaje cargado. Calculadora lista para usar.';
-            document.body.appendChild(announcement);
+
+            document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { clearTimeout(saveTimeout); try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} } });
+            window.addEventListener('beforeunload', () => { clearTimeout(saveTimeout); try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} });
+            document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); copySummary(); } if (e.key === 'Escape' && !elements.mobileExpanded.classList.contains('hidden')) closeMobileSummary(); });
+
+            const a = document.createElement('div'); a.setAttribute('role', 'status'); a.setAttribute('aria-live', 'polite'); a.className = 'sr-only'; a.textContent = 'RindeViaje cargado. Calculadora lista para usar.'; document.body.appendChild(a);
         }
 
-        // Start the app when DOM is ready
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', init);
-        } else {
-            init();
-        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
     </script>
 </body>
 </html>
