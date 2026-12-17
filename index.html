@@ -412,6 +412,24 @@
                                 <p id="consumptionHelp" class="mt-1 text-xs text-surface-500 dark:text-surface-400">Rendimiento de tu vehículo</p>
                             </div>
 
+                            <!-- Fuel Type Selector (Reference Prices) -->
+                            <div>
+                                <label for="fuelType" class="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1.5">Tipo de combustible (referencia)</label>
+                                <div class="relative">
+                                    <i data-lucide="fuel" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-surface-400 dark:text-surface-500"></i>
+                                    <select 
+                                        id="fuelType"
+                                        class="input-field w-full pl-10 pr-10 py-3.5 text-base bg-white dark:bg-surface-800 border border-surface-300 dark:border-surface-700 rounded-xl focus-visible-ring appearance-none"
+                                        aria-describedby="fuelTypeHelp"
+                                    >
+                                        <option value="">-- Seleccionar tipo --</option>
+                                    </select>
+                                    <i data-lucide="chevron-down" class="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-surface-400 dark:text-surface-500 pointer-events-none"></i>
+                                </div>
+                                <p id="fuelTypeHelp" class="mt-1 text-xs text-surface-500 dark:text-surface-400">Selecciona un tipo para autocompletar el precio de referencia</p>
+                                <p id="fuelPriceDate" class="mt-1 text-xs text-surface-400 dark:text-surface-500 hidden" aria-live="polite"></p>
+                            </div>
+
                             <!-- Fuel Price -->
                             <div>
                                 <label for="fuelPrice" class="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1.5">Precio por litro ($)</label>
@@ -427,7 +445,7 @@
                                         aria-describedby="fuelPriceHelp"
                                     >
                                 </div>
-                                <p id="fuelPriceHelp" class="mt-1 text-xs text-surface-500 dark:text-surface-400">Precio estimado actual</p>
+                                <p id="fuelPriceHelp" class="mt-1 text-xs text-surface-500 dark:text-surface-400">Precio estimado actual (editable manualmente)</p>
                             </div>
 
                             <!-- Fuel Results -->
@@ -813,6 +831,9 @@
         // Reactive state
         let state = { ...defaultState };
         let stateListeners = [];
+        
+        // Fuel prices reference data
+        let fuelPricesData = null;
 
         // Subscribe to state changes
         function subscribe(listener) {
@@ -1015,6 +1036,8 @@
             elements.consumption = document.getElementById('consumption');
             elements.consumptionUnitText = document.getElementById('consumptionUnitText');
             elements.consumptionLabel = document.getElementById('consumptionLabel');
+            elements.fuelType = document.getElementById('fuelType');
+            elements.fuelPriceDate = document.getElementById('fuelPriceDate');
             elements.fuelPrice = document.getElementById('fuelPrice');
             elements.fuelLiters = document.getElementById('fuelLiters');
             elements.fuelCost = document.getElementById('fuelCost');
@@ -1335,6 +1358,16 @@
                 setState('fuel.consumption', Math.max(0.1, val));
             });
 
+            elements.fuelType.addEventListener('change', (e) => {
+                const selectedOption = e.target.options[e.target.selectedIndex];
+                const price = selectedOption.dataset.price;
+                if (price) {
+                    const val = parseFloat(price);
+                    setState('fuel.pricePerLiter', val);
+                    showToast(`Precio cargado: ${selectedOption.textContent.split(' - ')[0]}`, 'info');
+                }
+            });
+
             elements.fuelPrice.addEventListener('input', (e) => {
                 const val = parseFloat(e.target.value.replace(',', '.')) || 0;
                 setState('fuel.pricePerLiter', Math.max(0, val));
@@ -1565,6 +1598,49 @@
         }
 
         // ============================================
+        // FUEL PRICES REFERENCE
+        // ============================================
+        async function loadFuelPrices() {
+            try {
+                const response = await fetch('./precios.json');
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const data = await response.json();
+                fuelPricesData = data;
+                
+                // Populate the selector
+                if (elements.fuelType && data.combustibles) {
+                    // Clear existing options except the first one
+                    elements.fuelType.innerHTML = '<option value="">-- Seleccionar tipo --</option>';
+                    
+                    data.combustibles.forEach(combustible => {
+                        const option = document.createElement('option');
+                        option.value = combustible.id;
+                        option.textContent = `${combustible.nombre} - $${formatNumber(combustible.precio, 2)}`;
+                        option.dataset.price = combustible.precio;
+                        elements.fuelType.appendChild(option);
+                    });
+                    
+                    // Show the reference date
+                    if (elements.fuelPriceDate && data.ultima_actualizacion) {
+                        elements.fuelPriceDate.textContent = `Precios de referencia: ${data.ultima_actualizacion} (${data.fuente || 'Fuente no especificada'})`;
+                        elements.fuelPriceDate.classList.remove('hidden');
+                    }
+                }
+            } catch (error) {
+                // Silently fail - the calculator works with manual input
+                console.debug('No se pudieron cargar precios de referencia:', error.message);
+                if (elements.fuelType) {
+                    elements.fuelType.innerHTML = '<option value="">-- Precios no disponibles (modo manual) --</option>';
+                    elements.fuelType.disabled = true;
+                }
+                if (elements.fuelPriceDate) {
+                    elements.fuelPriceDate.textContent = 'Ingresa el precio manualmente según tu estación de servicio';
+                    elements.fuelPriceDate.classList.remove('hidden');
+                }
+            }
+        }
+
+        // ============================================
         // INITIALIZATION
         // ============================================
         function init() {
@@ -1572,6 +1648,7 @@
             loadState();
             bindEvents();
             subscribe(renderAll);
+            loadFuelPrices(); // Load reference prices
             renderAll();
             
             // Handle page visibility for saving

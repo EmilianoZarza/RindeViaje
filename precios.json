@@ -1,0 +1,30 @@
+{
+  "ultima_actualizacion": "2026-12-17",
+  "fuente": "YPF / Referencia promedio nacional - Precios sugeridos al público",
+  "combustibles": [
+    {
+      "id": "nafta_super",
+      "nombre": "Nafta Súper",
+      "precio": 1159.00,
+      "octanaje": 95
+    },
+    {
+      "id": "nafta_premium",
+      "nombre": "Nafta Premium",
+      "precio": 1429.00,
+      "octanaje": 98
+    },
+    {
+      "id": "gasoil_comun",
+      "nombre": "Gasoil Común",
+      "precio": 1184.00,
+      "azufre": "10 ppm"
+    },
+    {
+      "id": "gasoil_premium",
+      "nombre": "Gasoil Premium",
+      "precio": 1449.00,
+      "azufre": "10 ppm"
+    }
+  ]
+}
